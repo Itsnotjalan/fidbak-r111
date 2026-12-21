@@ -1646,6 +1646,7 @@ body[data-screen="home"] #decor,body[data-screen="cours"] #decor{display:block}
   .hb-bg i,.hb-top,.hb-head,.hc-w,.hb-help{animation:none!important;opacity:1!important;transform:none!important}
   .hb-s3{opacity:1}.hb-s4{opacity:.06}
 }
+.eco-bob{animation:bob 3.2s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -4409,7 +4410,7 @@ function renderHome(){
   bud.x = WORLDS[S.world].spawn; bud.sleeping = false; bud.busy = false; clearTimeout(walkTo._t); clearTimeout(say._t);
   $('#home').innerHTML = `<header class="p-top"><div class="p-top-in">
       <div class="p-brand"><button class="p-hubbtn" onclick="goHub()" aria-label="Revenir au menu des cours"><span aria-hidden="true">◂</span>MENU</button>
-      <button class="p-logo logo" onclick="logoTap()" aria-label="Fidbak">${mon(Math.min(4,baseStage()),46)}${ransom('FIDBAK')}<small>ton monstre de révision · R1.11</small></button></div>
+      <button class="p-logo logo" onclick="logoTap()" aria-label="Fidbak">${mon(Math.min(4,baseStage()),46)}${ransom('FIDBAK')}<small>ton monstre de révision · ${esc(CUR().code)}</small></button></div>
       <div class="p-stats">
         <span class="p-stat" title="Niveau de Fidbak"><small>NIVEAU</small><b>${levelOf(S.xp)}</b></span>
         <span class="p-stat" title="Série de jours"><small>SÉRIE</small><b>🔥 ${S.streak}</b></span>
@@ -4420,7 +4421,7 @@ function renderHome(){
       <main class="p-world" id="worldbox">${worldHTML()}</main>
       <aside class="p-side">
         ${fidCard()}
-        <section class="p-card goal"><small class="p-kicker">OBJECTIF</small><h3 class="p-h">20/20 en com’</h3>
+        <section class="p-card goal"><small class="p-kicker">OBJECTIF</small><h3 class="p-h">${esc(CURD().goal)}</h3>
           <p>${doneCount}/${LESSONS.length} leçons${S.done.final?' · boss vaincu ✔':''} · meilleure série : ${S.best}</p>
           <div class="bar"><i style="width:${pct}%"></i></div></section>
         ${S.wrong.length ? `<button class="p-practice" onclick="openLesson('practice')"><small>${S.wrong.length} question${S.wrong.length>1?'s':''} t’attendent</small><b>💀 Revoir mes erreurs</b></button>` : ''}
@@ -4428,7 +4429,7 @@ function renderHome(){
           <div class="stages">${[0,1,2,3,4,5].map(i=>`<div>${mon(i,60,null,{equip:{}})}<span>${STAGE_NAMES[i]}</span></div>`).join('')}</div></section>
       </aside>
     </div>
-    <p class="p-foot">R1.11 · contenu tiré des cours 1 à 4 · touche le décor, les « ? » cachent des rappels de cours.</p>`;
+    <p class="p-foot">${esc(CURD().foot)} · touche le décor, les « ? » cachent des rappels de cours.</p>`;
   $('#miniM').innerHTML = mon(baseStage(),84,null,{track:true});
   observeScene(); trackEyes();
   setTimeout(()=>{ if(!$('#home').hidden && !traveling) say(homeLine(), 4500); }, 2600);
@@ -4642,7 +4643,7 @@ function openCours(ui){
       <div class="c-wrap">
         <div class="c-tip p-say"><div class="who">${mon(Math.min(4,baseStage()),56)}</div><div class="say-name">FIDBAK</div><p>${esc(rnd(C_TIPS))}</p></div>
         <article class="c-page" id="cpage" style="--uc:${u.c}">
-          <div class="c-head"><small>R1.11 · Bases de la communication · Unité ${ui+1}</small><h2>${esc(u.title)}</h2><p class="c-sub">${esc(u.sub||'')}</p></div>
+          <div class="c-head"><small>${esc(CUR().code)} · ${esc(CUR().name)} · Unité ${ui+1}</small><h2>${esc(u.title)}</h2><p class="c-sub">${esc(u.sub||'')}</p></div>
           <div class="c-content">${u.guide}</div>
           <div class="c-end">— fin de la fiche —</div>
           <canvas id="ccan"></canvas>
@@ -5188,6 +5189,741 @@ document.addEventListener('pointerdown', e=>{ if(WALL.on){ e.preventDefault(); e
 document.addEventListener('click', e=>{ if(WALL.on || DIVE.on){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
 /* démarrage : menu des cours */
+/* =========================================================
+   COURS 2 : R1.09 ÉCONOMIE DURABLE ET NUMÉRIQUE (séances 1 à 4)
+   ========================================================= */
+const ECO_UNITS = [
+{
+  title:"Les acteurs économiques", sub:"Séance 1 · les agents et les 6 secteurs", c:"#0FA958", cd:"#08703A",
+  guide:`<p class="lead"><b>L’idée en une phrase :</b> l’économie, ce sont des millions de décisions (acheter, produire, prêter, prélever des impôts…). Pour s’y retrouver, la <b>comptabilité nationale</b> range tous ceux qui décident, les <b>agents économiques</b>, en <b>6 grandes familles</b> selon leur rôle principal.</p>
+
+<h4>L’activité économique</h4><ul>
+<li>L’<b>activité économique</b> désigne l’<b>ensemble des actions réalisées par les différents agents économiques pour satisfaire les besoins des individus et de la société</b></li>
+<li>Ces agents sont <b>nombreux</b> et n’ont <b>pas tous le même rôle</b></li>
+<li>Pour comprendre le fonctionnement de l’économie, on les <b>regroupe en grandes catégories</b> selon leur <b>fonction économique principale</b></li></ul>
+<div class="clair"><b>En clair</b> Toi qui achètes un kebab, le restaurant qui le prépare, la banque qui lui a prêté de l’argent pour sa friteuse, l’État qui prélève la TVA : tout ça, c’est de l’activité économique. Le but de tout ce monde, c’est de <b>satisfaire des besoins</b>.</div>
+
+<h4>L’agent économique</h4><ul>
+<li>Un <b>agent économique</b> est une <b>personne physique ou une organisation</b> qui <b>prend des décisions économiques</b>, afin de <b>satisfaire des besoins</b> ou d’<b>atteindre des objectifs</b></li>
+<li>Les grandes opérations : la <b>consommation</b>, la <b>production</b>, le <b>financement</b>, l’<b>épargne</b>, la <b>redistribution</b> (on prélève des impôts et on verse des prestations sociales)</li>
+<li>Chaque agent est un <b>centre de décision</b> qui réalise des <b>opérations économiques</b></li>
+<li>Face à la multitude d’agents, la <b>comptabilité nationale</b> les regroupe en <b>6 grands secteurs institutionnels</b>, selon leur <b>fonction économique principale</b> et leur <b>comportement</b></li></ul>
+<table class="tbl"><tr><th>Secteur</th><th>Fonction principale</th><th>Ressources principales</th><th>Exemple</th></tr>
+<tr><td><b>Ménages</b></td><td>Consommer (et épargner)</td><td>Revenus du travail, du patrimoine, de transfert</td><td>Ta famille, toi en coloc</td></tr>
+<tr><td><b>Entreprises</b></td><td>Produire des biens et services marchands</td><td>Les ventes (le chiffre d’affaires)</td><td>Une boulangerie, Renault</td></tr>
+<tr><td><b>Administrations publiques</b></td><td>Produire des services non marchands, redistribuer</td><td>Impôts et cotisations sociales obligatoires</td><td>L’État, ta commune, la Sécu</td></tr>
+<tr><td><b>Sociétés financières</b></td><td>Fournir des services financiers et d’assurance</td><td>Intérêts, primes, frais</td><td>Ta banque, ton assureur</td></tr>
+<tr><td><b>ISBLSM</b></td><td>Fournir des biens et services non marchands aux ménages</td><td>Cotisations, dons, subventions, mécénat</td><td>Les Restos du cœur, un club de sport</td></tr>
+<tr><td><b>Reste du monde</b></td><td>Échanger avec les agents résidents</td><td>(il intervient dans les échanges internationaux)</td><td>Une entreprise chinoise qui vend en France</td></tr></table>
+<div class="memo"><b>Astuce mémo</b> Les 6 secteurs dans l’ordre du cours : « <b>M</b>on <b>E</b>ntreprise <b>A</b>chète <b>S</b>ans <b>I</b>nvestir <b>R</b>ien » : <b>M</b>énages, <b>E</b>ntreprises, <b>A</b>dministrations publiques, <b>S</b>ociétés financières, <b>I</b>SBLSM, <b>R</b>este du monde.</div>
+
+<h4>Les ménages</h4><ul>
+<li>Un <b>ménage</b> est constitué d’<b>une personne seule ou d’un ensemble de personnes vivant habituellement dans un même logement</b>, qu’elles aient ou non des liens familiaux</li>
+<li>Fonction principale : <b>consommer</b>, c’est-à-dire acheter des biens et des services pour satisfaire leurs besoins quotidiens</li>
+<li>Leurs ressources, en <b>3 catégories</b> :<ul>
+<li><b>revenus du travail</b> (salaires)</li>
+<li><b>revenus du patrimoine</b> (ce que rapportent les biens ou les placements détenus)</li>
+<li><b>revenus de transfert</b> (toutes les aides sociales)</li></ul></li>
+<li>Revenus du travail + revenus du patrimoine = les <b>revenus primaires</b></li>
+<li>Le <b>revenu disponible</b> est ce dont le ménage dispose <b>réellement</b> pour <b>consommer ou épargner</b>, après les prélèvements directs et les prestations reçues</li>
+<li>Les ménages répartissent leur revenu entre <b>consommation</b> et <b>épargne</b>. Épargner permet de mettre de côté une partie du revenu pour financer un projet futur, la retraite…</li></ul>
+<div class="sch">REVENU DISPONIBLE = REVENUS PRIMAIRES + PRESTATIONS SOCIALES REÇUES − IMPÔTS ET COTISATIONS SOCIALES</div>
+<div class="ex"><b>Exemple de calcul</b> Un ménage gagne <b>1 800 €</b> de salaire et touche <b>200 €</b> de loyer d’un studio qu’il loue. Il reçoit <b>150 €</b> d’aides au logement et paie <b>300 €</b> d’impôts et de cotisations.
+<table class="tbl"><tr><td><b>Revenus primaires</b></td><td>1 800 (travail) + 200 (patrimoine) = <b>2 000 €</b></td></tr>
+<tr><td><b>Revenu disponible</b></td><td>2 000 + 150 − 300 = <b>1 850 €</b></td></tr></table>
+Les 150 € d’aides sont des <b>revenus de transfert</b> : ils ne font pas partie des revenus primaires.</div>
+<div class="clair"><b>Une particularité</b> Les <b>entrepreneurs individuels</b> (artisans, commerçants, agriculteurs, professions libérales) sont rangés par la comptabilité nationale dans le secteur des <b>ménages</b>, <b>lorsque leur entreprise n’est pas constituée en société</b>. Pourtant, ils produisent des biens et des services.</div>
+<div class="ex"><b>Exemple</b> Le plombier de ton quartier qui travaille seul, en nom propre : pour la comptabilité nationale, c’est un <b>ménage</b>. S’il crée une SARL, son entreprise devient une <b>société</b> et passe dans le secteur des entreprises.</div>
+
+<h4>Les entreprises</h4><ul>
+<li>Fonction principale : <b>produire des biens et services marchands non financiers</b>, destinés à être vendus sur un marché</li>
+<li>Une production <b>marchande</b> est destinée à être vendue sur un marché à un <b>prix économiquement significatif</b> (un prix qui couvre au moins les coûts)</li>
+<li>Le <b>chiffre d’affaires</b> (CA) est le montant total des ventes de biens et de services réalisées par une entreprise sur une période, généralement une année</li>
+<li>Le <b>bénéfice</b> est le résultat après déduction de l’ensemble des charges de l’entreprise</li>
+<li>La <b>valeur ajoutée</b> (VA) : l’entreprise crée de la richesse en transformant des matières premières, des composants ou des services achetés à d’autres entreprises pour produire ses propres biens et services</li>
+<li>Les <b>consommations intermédiaires</b> sont les biens et services <b>utilisés ou transformés</b> au cours du processus de production</li></ul>
+<div class="sch">CA = QUANTITÉS VENDUES × PRIX DE VENTE</div>
+<div class="sch">VA = VALEUR DE LA PRODUCTION − CONSOMMATIONS INTERMÉDIAIRES</div>
+<div class="ex"><b>Exemple : une boulangerie sur un an</b>
+<table class="tbl"><tr><td><b>Chiffre d’affaires</b></td><td>50 000 baguettes × 1,20 € = <b>60 000 €</b></td></tr>
+<tr><td><b>Consommations intermédiaires</b></td><td>farine, électricité du four, emballages : <b>25 000 €</b></td></tr>
+<tr><td><b>Valeur ajoutée</b></td><td>60 000 − 25 000 = <b>35 000 €</b> : la richesse créée par la boulangerie elle-même</td></tr>
+<tr><td><b>Bénéfice</b></td><td>ce qui reste après <b>toutes</b> les charges (aussi le salaire du vendeur, le loyer, les impôts…)</td></tr></table></div>
+<div class="trap"><b>Ne mélange pas</b> <b>CA</b> = tout ce qu’on a vendu. <b>VA</b> = CA (la production) moins ce qu’on a acheté à d’autres entreprises pour produire. <b>Bénéfice</b> = ce qui reste quand on a retiré <b>toutes</b> les charges. Le CA est toujours le plus gros des trois.</div>
+
+<h4>Les administrations publiques</h4><ul>
+<li>Fonction principale : <b>produire des services non marchands</b> et assurer la <b>redistribution des richesses</b></li>
+<li>Elles répondent aux <b>besoins collectifs</b> et contribuent à l’<b>intérêt général</b></li>
+<li>Un <b>service non marchand</b> est fourni <b>gratuitement ou à un prix économiquement non significatif</b> : le prix ne couvre pas réellement son coût de production</li>
+<li>Leurs ressources principales : les <b>prélèvements obligatoires</b> (impôts et cotisations sociales). Elles financent les services publics et les prestations sociales</li>
+<li>Elles prélèvent une partie des revenus de certains agents pour financer des dépenses et des prestations : cela <b>réduit les inégalités</b> et <b>protège contre les risques sociaux</b> (maladie, vieillesse…)</li></ul>
+<table class="tbl"><tr><th>Les 3 catégories</th><th>Qui ?</th></tr>
+<tr><td><b>Administration publique centrale</b></td><td>L’État et les organismes qui en dépendent</td></tr>
+<tr><td><b>Administrations publiques locales</b></td><td>Les communes, les départements, les régions et leurs organismes</td></tr>
+<tr><td><b>Administrations de sécurité sociale</b></td><td>Elles gèrent les prestations de santé, de retraite, les allocations familiales</td></tr></table>
+<div class="ex"><b>Exemples</b> Ton IUT : tu paies des droits d’inscription, mais ils sont loin de couvrir le coût réel de ta formation, c’est donc un service <b>non marchand</b>. Pareil pour l’hôpital public ou l’éclairage des rues.</div>
+
+<h4>Les sociétés financières</h4><ul>
+<li>Elles regroupent les <b>banques</b>, les <b>organismes de crédit</b> et les <b>compagnies d’assurance</b></li>
+<li>Fonction principale : <b>fournir des services financiers et d’assurance</b></li>
+<li>Les banques jouent un rôle essentiel dans le <b>financement de l’économie</b>. Elles ont <b>3 fonctions principales</b> :<ul>
+<li><b>collecter l’épargne</b></li><li><b>accorder des crédits</b></li><li><b>fournir des moyens de paiement</b></li></ul></li>
+<li>Les <b>compagnies d’assurance</b> permettent aux agents de <b>se protéger contre certains risques</b>, en échange du paiement d’une <b>cotisation</b> ou d’une <b>prime</b></li></ul>
+<div class="ex"><b>Exemple</b> Ton livret A (la banque <b>collecte ton épargne</b>), le prêt étudiant de ton pote (elle <b>accorde un crédit</b>), ta carte bancaire (elle <b>fournit un moyen de paiement</b>). Et l’assurance de ton scooter : tu paies une prime, elle paie si tu as un accident.</div>
+
+<h4>Les ISBLSM</h4><ul>
+<li><b>I</b>nstitutions <b>S</b>ans <b>B</b>ut <b>L</b>ucratif au <b>S</b>ervice des <b>M</b>énages</li>
+<li>Des <b>organismes privés</b> qui ne cherchent pas à réaliser des bénéfices pour les distribuer à leurs membres ou à leurs propriétaires</li>
+<li>Fonction : fournir des <b>biens et services non marchands aux ménages</b></li>
+<li>Ressources : <b>cotisations</b> des adhérents, <b>dons</b>, <b>subventions publiques</b>, <b>mécénat</b> (un don, mais fait par une <b>entreprise</b>)</li></ul>
+<div class="ex"><b>Exemples</b> Les Restos du cœur, la Croix-Rouge, le club de foot amateur de ta ville, une association étudiante.</div>
+<div class="trap"><b>Piège</b> « Sans but lucratif » ne veut pas dire « sans argent ». Une association peut avoir des salariés et un budget : elle ne <b>distribue</b> simplement pas de bénéfices à ses membres. Et ISBLSM ≠ administration publique : une ISBLSM est <b>privée</b>.</div>
+
+<h4>Le reste du monde</h4><ul>
+<li>Il regroupe l’<b>ensemble des agents économiques non résidents</b> qui entretiennent des relations économiques avec les agents <b>résidents</b> d’un pays</li>
+<li>Il intervient dans les <b>échanges internationaux</b> de biens, de services et de capitaux</li></ul>
+<div class="ex"><b>Exemple</b> Vu de la France : Samsung (Corée du Sud) qui vend des téléphones en France, ou un touriste américain qui dort à Aix. Ce sont des agents <b>non résidents</b> : ils font partie du « reste du monde ».</div>
+
+<div class="exam"><b>Au contrôle, on peut te demander</b><ul>
+<li>Les définitions : activité économique, agent économique</li>
+<li>Les 6 secteurs institutionnels, avec la fonction principale et les ressources de chacun</li>
+<li>Les 3 types de revenus des ménages, les revenus primaires et le calcul du revenu disponible</li>
+<li>CA, bénéfice, valeur ajoutée et consommations intermédiaires (avec un calcul)</li>
+<li>Les 3 catégories d’administrations publiques, les 3 fonctions des banques</li></ul></div>`,
+  lessons:[
+    {title:"Les agents économiques", ex:[
+      {t:"mcq", q:"Un agent économique, c’est…", o:["Une personne physique ou une organisation qui prend des décisions économiques","Un fonctionnaire du ministère de l’Économie","Uniquement une entreprise","Un trader qui travaille en Bourse"]},
+      {t:"fill", q:"La comptabilité nationale regroupe les agents économiques en ___ grands secteurs institutionnels.", o:["6","3","5","10"], ex:"Ménages, entreprises, administrations publiques, sociétés financières, ISBLSM, reste du monde."},
+      {t:"tf", q:"Les agents économiques sont regroupés selon leur fonction économique principale et leur comportement.", a:true},
+      {t:"pairs", q:"Associe chaque secteur à sa fonction principale", p:[["Ménages","consommer"],["Entreprises","produire des biens et services marchands"],["Administrations publiques","services non marchands et redistribution"],["Sociétés financières","services financiers et d’assurance"],["Reste du monde","agents non résidents"]]},
+      {t:"mcq", q:"La redistribution, c’est…", o:["Prélever des impôts et verser des prestations sociales","Revendre un objet d’occasion","Distribuer des bénéfices aux actionnaires","Livrer des colis"]},
+      {t:"tf", q:"L’activité économique désigne l’ensemble des actions des agents économiques pour satisfaire les besoins des individus et de la société.", a:true},
+      {t:"type", q:"Comment s’appelle le secteur qui regroupe les agents non résidents ? (3 mots)", a:["reste du monde","le reste du monde"], ph:"le ___ du ___"}
+    ]},
+    {title:"Ménages & entreprises", ex:[
+      {t:"mcq", q:"Un ménage, c’est…", o:["Une ou plusieurs personnes qui vivent habituellement dans le même logement, liens familiaux ou non","Uniquement un couple marié avec enfants","Une entreprise de nettoyage","Une famille, même si elle vit dans plusieurs logements"]},
+      {t:"pairs", q:"Associe chaque revenu à sa catégorie", p:[["Un salaire","revenu du travail"],["Le loyer d’un appartement loué","revenu du patrimoine"],["Les allocations familiales","revenu de transfert"]]},
+      {t:"fill", q:"Revenus du travail + revenus du patrimoine = les revenus ___.", o:["primaires","disponibles","de transfert","nets"]},
+      {t:"mcq", q:"Revenus primaires 2 000 €, prestations reçues 100 €, impôts et cotisations 400 €. Revenu disponible ?", o:["1 700 €","2 500 €","2 100 €","1 900 €"], ex:"2 000 + 100 − 400 = 1 700 €."},
+      {t:"tf", q:"Un artisan qui travaille seul, sans créer de société, est rangé dans le secteur des ménages.", a:true, ex:"Les entrepreneurs individuels sont classés dans les ménages lorsque leur entreprise n’est pas constituée en société."},
+      {t:"mcq", q:"Une entreprise vend 2 000 objets à 15 €. Son chiffre d’affaires vaut…", o:["30 000 €","2 015 €","17 000 €","On ne peut pas savoir sans les charges"], ex:"CA = quantités vendues × prix de vente = 2 000 × 15."},
+      {t:"mcq", q:"Production 80 000 €, consommations intermédiaires 30 000 €. La valeur ajoutée vaut…", o:["50 000 €","110 000 €","30 000 €","80 000 €"], ex:"VA = valeur de la production − consommations intermédiaires."},
+      {t:"tf", q:"Le bénéfice et le chiffre d’affaires, c’est la même chose.", a:false, ex:"Le CA = toutes les ventes. Le bénéfice = ce qui reste après déduction de toutes les charges."},
+      {t:"type", q:"Comment appelle-t-on les biens et services utilisés ou transformés pendant la production ? (2 mots)", a:["consommations intermediaires","consommation intermediaire","les consommations intermediaires"], ph:"les consommations…"}
+    ]},
+    {title:"État, banques, assos & monde", ex:[
+      {t:"mcq", q:"Ta commune et ta région font partie…", o:["Des administrations publiques locales","De l’administration publique centrale","Des administrations de sécurité sociale","Des ISBLSM"]},
+      {t:"mcq", q:"Un service non marchand est…", o:["Gratuit ou vendu à un prix qui ne couvre pas son coût de production","Un service vendu en ligne","Un service vendu très cher","Un service rendu entre voisins"]},
+      {t:"pairs", q:"Associe chaque administration à ce qu’elle regroupe", p:[["Administration centrale","l’État et ses organismes"],["Administrations locales","communes, départements, régions"],["Sécurité sociale","santé, retraite, allocations familiales"]]},
+      {t:"mcq", q:"Laquelle n’est PAS une des 3 fonctions principales des banques ?", o:["Voter le budget de l’État","Collecter l’épargne","Accorder des crédits","Fournir des moyens de paiement"]},
+      {t:"fill", q:"Une compagnie d’assurance te protège contre certains risques, en échange d’une cotisation ou d’une ___.", o:["prime","subvention","taxe","dette"]},
+      {t:"mcq", q:"Les Restos du cœur font partie de quel secteur ?", o:["Les ISBLSM","Les administrations publiques","Les entreprises","Les sociétés financières"], ex:"Organisme privé, sans but lucratif, au service des ménages."},
+      {t:"mcq", q:"Le mécénat, c’est…", o:["Un don fait par une entreprise","Un don fait par un particulier","Un impôt sur les associations","Un prêt à taux zéro"]},
+      {t:"tf", q:"Une ISBLSM est un organisme public qui dépend de l’État.", a:false, ex:"Les ISBLSM sont des organismes PRIVÉS sans but lucratif."},
+      {t:"type", q:"Que veut dire le S de ISBLSM, juste après « Sans But Lucratif au » ?", a:["service","au service","service des menages"], ph:"au ___ des ménages"}
+    ]}
+  ]
+},
+{
+  title:"Le circuit et la mondialisation", sub:"Séance 1 · échanges, flux, mondialisation, régulation", c:"#12B5A0", cd:"#0A6F62",
+  guide:`<p class="lead"><b>L’idée en une phrase :</b> les agents économiques passent leur temps à <b>échanger</b> (du travail, des biens, de l’argent). Ces échanges forment un <b>circuit</b>. Avec la <b>mondialisation</b>, ce circuit dépasse les frontières, et il faut des <b>règles mondiales</b> pour l’encadrer.</p>
+
+<h4>Les échanges entre les agents économiques</h4><ul>
+<li>Les échanges sont regroupés en <b>3 catégories</b> d’opérations</li></ul>
+<table class="tbl"><tr><th>Opérations</th><th>Ce que ça concerne</th><th>Exemple</th></tr>
+<tr><td><b>Sur biens et services</b></td><td>La <b>production</b>, la <b>circulation</b> et l’<b>utilisation</b> des biens et services</td><td>Une usine fabrique un vélo, tu l’achètes</td></tr>
+<tr><td><b>De répartition</b></td><td>La <b>distribution</b> et la <b>redistribution</b> de la richesse créée</td><td>Ton salaire, tes impôts, une allocation</td></tr>
+<tr><td><b>Financières</b></td><td>Les mouvements de <b>moyens de paiement</b> et les opérations de <b>financement</b> entre agents</td><td>Un crédit, un placement</td></tr></table>
+<div class="clair"><b>Les opérations financières, en clair</b> Elles permettent aux agents qui ont une <b>capacité de financement</b> (ils ont de l’argent en trop) de mettre des ressources à disposition de ceux qui ont un <b>besoin de financement</b> (il leur en manque). Exemple : ton épargne sur un livret sert à la banque pour prêter à une entreprise qui veut acheter une machine.</div>
+
+<h4>Les flux économiques</h4><ul>
+<li>Un <b>flux économique</b> correspond à un <b>mouvement de biens, de services, de travail ou de monnaie entre deux agents économiques</b>, sur une période donnée</li>
+<li><b>Flux réels</b> : les échanges de <b>biens, de services ou de travail</b></li>
+<li><b>Flux monétaires ou financiers</b> : les <b>mouvements de monnaie</b> qui accompagnent les échanges ou permettent de financer l’activité économique</li></ul>
+<div class="ex"><b>Exemple</b> Tu travailles le week-end dans un fast-food. Ton <b>travail</b> part vers l’entreprise : c’est un <b>flux réel</b>. Ton <b>salaire</b> part de l’entreprise vers toi : c’est un <b>flux monétaire</b>. Les deux flux vont en <b>sens inverse</b>.</div>
+<div class="memo"><b>Astuce mémo</b> Réel = ce qu’on peut <b>toucher ou faire</b> (un burger, une heure de travail). Monétaire = l’<b>argent</b> qui paie pour ça.</div>
+
+<h4>Le schéma du circuit économique</h4><ul>
+<li>C’est une <b>représentation simplifiée</b> des échanges entre les différents agents économiques</li>
+<li>Il permet de <b>visualiser les relations</b> entre les agents et de comprendre comment circulent les <b>biens</b>, les <b>services</b>, le <b>travail</b> et la <b>monnaie</b></li></ul>
+<div class="sch">MÉNAGES — travail → ENTREPRISES<br>ENTREPRISES — salaires → MÉNAGES</div>
+<div class="sch">ENTREPRISES — biens et services → MÉNAGES<br>MÉNAGES — dépenses de consommation → ENTREPRISES</div>
+<div class="clair"><b>Comment le lire</b> <span class="hc">pour comprendre</span> Le cœur du schéma, c’est la boucle <b>ménages ⇄ entreprises</b> : chaque flux réel (travail, biens) a son flux monétaire en face (salaire, paiement). On peut ensuite brancher les autres secteurs : les <b>administrations publiques</b> (impôts ← / prestations et services publics →), les <b>banques</b> (épargne ← / crédits →) et le <b>reste du monde</b> (importations / exportations).</div>
+
+<h4>La mondialisation : définition</h4><ul>
+<li>La <b>mondialisation</b> désigne le <b>processus d’intensification des échanges et des interdépendances entre les différentes économies du monde</b></li>
+<li>Elle est favorisée par :<ul>
+<li>le <b>développement des moyens de transport</b></li>
+<li>le <b>progrès des technologies et des télécommunications</b></li>
+<li>la <b>réduction de certaines barrières commerciales</b></li>
+<li>le <b>développement des échanges internationaux</b></li>
+<li>la <b>circulation internationale des capitaux</b></li></ul></li></ul>
+<div class="ex"><b>Exemple</b> Un conteneur traverse l’océan pour quelques euros par produit (transport), tu commandes sur un site étranger en trois clics (télécoms), et un investisseur à Tokyo achète des actions françaises en une seconde (capitaux).</div>
+
+<h4>Les principales caractéristiques de la mondialisation</h4>
+<p><b>1. L’internationalisation des entreprises.</b> Elles peuvent :</p><ul>
+<li><b>exporter</b> leurs produits à l’étranger, <b>importer</b> des matières premières et des composants</li>
+<li><b>installer des filiales</b> dans d’autres pays</li>
+<li><b>délocaliser</b> une partie de leur production</li>
+<li>faire appel à des <b>fournisseurs étrangers</b></li></ul>
+<ul><li>Les <b>investissements directs à l’étranger (IDE)</b> : des investissements réalisés par une entreprise ou un investisseur dans une entreprise d’un <b>autre pays</b>, dans le but d’établir une <b>relation durable</b> et d’<b>exercer une influence sur sa gestion</b></li></ul>
+<div class="ex"><b>Exemple d’IDE</b> <span class="hc">pour comprendre</span> Toyota (Japon) a construit une usine à Onnaing, près de Valenciennes, pour fabriquer des Yaris : c’est un IDE, puisque l’entreprise japonaise s’installe durablement en France et dirige l’usine. Acheter juste quelques actions d’une entreprise, sans chercher à la diriger, ce n’est pas un IDE.</div>
+<p><b>2. La globalisation financière.</b></p><ul>
+<li>C’est l’<b>intégration croissante des marchés financiers à l’échelle internationale</b></li></ul>
+<div class="clair"><b>En clair</b> Les Bourses et les banques du monde entier sont reliées : l’argent passe d’un pays à l’autre en quelques secondes. Il y a en quelque sorte un seul grand marché mondial de l’argent.</div>
+<p><b>3. L’interdépendance des économies et des politiques.</b></p><ul>
+<li>La mondialisation rend les économies de plus en plus <b>dépendantes les unes des autres</b></li>
+<li>Une décision économique prise dans un pays peut avoir des <b>conséquences dans d’autres pays</b></li>
+<li>Les États conservent leur capacité à définir leurs politiques économiques, mais leurs décisions sont <b>davantage contraintes</b> par les échanges internationaux, la concurrence et les interdépendances économiques</li></ul>
+<div class="ex"><b>Exemple</b> <span class="hc">pour comprendre</span> En 2020-2021, des usines de puces électroniques en Asie tournent au ralenti : en Europe, des usines automobiles doivent s’arrêter faute de composants. Un problème dans un pays bloque la production ailleurs.</div>
+
+<h4>La nécessité d’une régulation internationale</h4><ul>
+<li>La mondialisation nécessite une <b>coordination</b> et une <b>régulation à l’échelle internationale</b></li></ul>
+<table class="tbl"><tr><th>Organisation</th><th>Son rôle (selon le cours)</th></tr>
+<tr><td><b>OMC</b> (Organisation mondiale du commerce)</td><td><b>Encadrer les échanges commerciaux internationaux</b> et favoriser des <b>règles communes</b></td></tr>
+<tr><td><b>FMI</b> (Fonds monétaire international)</td><td>Contribuer à la <b>stabilité du système monétaire et financier international</b> et apporter une <b>aide financière aux pays en difficulté</b></td></tr>
+<tr><td><b>Banque mondiale</b></td><td><b>Financer des projets de développement</b> et <b>lutter contre la pauvreté</b></td></tr></table>
+<div class="memo"><b>Astuce mémo</b> OMC = le <b>C</b> de <b>C</b>ommerce. FMI = le <b>M</b> de <b>M</b>onétaire : la stabilité de l’argent, et le pompier des pays en crise. Banque mondiale = le <b>développement</b> et la <b>pauvreté</b>.</div>
+<div class="trap"><b>Piège classique</b> FMI et Banque mondiale prêtent tous les deux de l’argent. Le <b>FMI</b> aide un pays en <b>difficulté financière</b> (crise, plus d’argent pour payer ses dettes). La <b>Banque mondiale</b> finance des <b>projets de développement</b> (écoles, routes, eau potable) pour lutter contre la pauvreté.</div>
+
+<div class="exam"><b>Au contrôle, on peut te demander</b><ul>
+<li>Les 3 catégories d’opérations entre agents</li>
+<li>La définition d’un flux économique, flux réels vs flux monétaires (avec un exemple)</li>
+<li>À quoi sert le schéma du circuit économique</li>
+<li>La définition de la mondialisation et ce qui la favorise</li>
+<li>Les 3 caractéristiques de la mondialisation, la définition des IDE</li>
+<li>Le rôle de l’OMC, du FMI et de la Banque mondiale</li></ul></div>`,
+  lessons:[
+    {title:"Échanges & flux", ex:[
+      {t:"pairs", q:"Associe chaque opération à son exemple", p:[["Opération sur biens et services","acheter un vélo"],["Opération de répartition","payer ses impôts"],["Opération financière","obtenir un crédit"]]},
+      {t:"mcq", q:"Les opérations de répartition correspondent à…", o:["La distribution et la redistribution de la richesse créée","La production des biens","Les mouvements de capitaux entre Bourses","Le transport des marchandises"]},
+      {t:"fill", q:"Les opérations financières permettent aux agents qui ont une capacité de financement d’aider ceux qui ont un ___ de financement.", o:["besoin","excédent","manque d’épargne","surplus"]},
+      {t:"tf", q:"Ton travail dans un fast-food est un flux réel, ton salaire est un flux monétaire.", a:true},
+      {t:"mcq", q:"Lequel est un flux monétaire ?", o:["Le paiement d’une facture d’électricité","La livraison d’un frigo","Une heure de travail","Un service de coiffure"]},
+      {t:"mcq", q:"Le schéma du circuit économique est…", o:["Une représentation simplifiée des échanges entre les agents économiques","Un circuit électrique dans une banque","Le plan d’une usine","La liste des impôts"]},
+      {t:"tf", q:"Dans le circuit, un flux réel et le flux monétaire qui le paie vont dans le même sens.", a:false, ex:"Ils vont en sens inverse : le travail va vers l’entreprise, le salaire va vers le ménage."}
+    ]},
+    {title:"La mondialisation", ex:[
+      {t:"mcq", q:"La mondialisation désigne…", o:["Le processus d’intensification des échanges et des interdépendances entre les économies du monde","La création d’une monnaie unique mondiale","La fermeture des frontières","Le commerce entre deux villes d’un même pays"]},
+      {t:"mcq", q:"Lequel ne favorise PAS la mondialisation ?", o:["L’augmentation des barrières commerciales","Le développement des moyens de transport","Le progrès des télécommunications","La circulation internationale des capitaux"], ex:"C’est la RÉDUCTION de certaines barrières commerciales qui la favorise."},
+      {t:"pairs", q:"Associe chaque caractéristique à son exemple", p:[["Internationalisation des entreprises","une marque ouvre une filiale au Brésil"],["Globalisation financière","les Bourses du monde sont reliées"],["Interdépendance","une pénurie en Asie bloque une usine en Europe"]]},
+      {t:"fill", q:"IDE signifie investissement direct à l’___.", o:["étranger","État","entreprise","échelle mondiale"]},
+      {t:"tf", q:"Un IDE vise à établir une relation durable et à exercer une influence sur la gestion de l’entreprise étrangère.", a:true},
+      {t:"mcq", q:"Toyota construit et dirige une usine en France. C’est…", o:["Un IDE","Une délocalisation de la France vers le Japon","Une opération de répartition","Une ISBLSM"]},
+      {t:"fill", q:"La globalisation financière, c’est l’intégration croissante des ___ financiers à l’échelle internationale.", o:["marchés","budgets","impôts","salaires"]},
+      {t:"tf", q:"Avec la mondialisation, les États ne peuvent plus du tout décider de leur politique économique.", a:false, ex:"Ils gardent cette capacité, mais leurs décisions sont davantage contraintes."}
+    ]},
+    {title:"OMC, FMI, Banque mondiale", ex:[
+      {t:"pairs", q:"Associe chaque organisation à son rôle", p:[["OMC","encadrer les échanges commerciaux"],["FMI","stabilité monétaire et aide aux pays en difficulté"],["Banque mondiale","projets de développement, lutte contre la pauvreté"]]},
+      {t:"mcq", q:"Un pays ne peut plus rembourser ses dettes et sa monnaie s’effondre. Qui appelle-t-il à l’aide ?", o:["Le FMI","L’OMC","La Banque mondiale","Les ISBLSM"]},
+      {t:"mcq", q:"Qui fixe des règles communes pour le commerce international ?", o:["L’OMC","Le FMI","La BCE","L’INSEE"]},
+      {t:"type", q:"Que veut dire le sigle FMI ?", a:["fonds monetaire international","fond monetaire international","le fonds monetaire international"], ph:"F… M… I…"},
+      {t:"tf", q:"La Banque mondiale finance des projets de développement et lutte contre la pauvreté.", a:true},
+      {t:"mcq", q:"Pourquoi faut-il une régulation internationale ?", o:["Parce que la mondialisation nécessite une coordination entre les pays","Pour supprimer le commerce entre pays","Pour remplacer les gouvernements","Pour fixer le prix de chaque produit"]}
+    ]}
+  ]
+},
+{
+  title:"Le PIB et ses limites", sub:"Séance 2 · PIB, IDH, HPI, BNB", c:"#D9A91F", cd:"#7A5C06",
+  guide:`<p class="lead"><b>L’idée en une phrase :</b> le <b>PIB</b> mesure la richesse <b>produite</b> dans un pays. C’est l’indicateur n°1, mais il rate beaucoup de choses (le bénévolat, la pollution, le bonheur…). D’où des <b>indicateurs complémentaires</b> : <b>IDH</b>, <b>HPI</b>, <b>BNB</b>.</p>
+
+<h4>Le PIB</h4><ul>
+<li>Le <b>PIB</b> (produit intérieur brut) est la <b>somme des valeurs ajoutées réalisées à l’intérieur d’un pays en un an</b></li>
+<li>C’est la <b>richesse produite</b> dans un pays</li>
+<li>Son <b>taux de croissance</b> est la <b>mesure clé de la santé économique</b> d’un pays</li></ul>
+<div class="why"><b>Pourquoi additionner les valeurs ajoutées, et pas les ventes ?</b> Pour ne pas compter deux fois la même chose. Suis une baguette :
+<table class="tbl"><tr><th>Étape</th><th>Vend</th><th>A acheté</th><th>Valeur ajoutée</th></tr>
+<tr><td>Agriculteur</td><td>blé : 30 €</td><td>0 €</td><td><b>30 €</b></td></tr>
+<tr><td>Meunier</td><td>farine : 50 €</td><td>blé : 30 €</td><td><b>20 €</b></td></tr>
+<tr><td>Boulanger</td><td>pain : 100 €</td><td>farine : 50 €</td><td><b>50 €</b></td></tr></table>
+Somme des VA = 30 + 20 + 50 = <b>100 €</b>, la valeur du pain. Si on additionnait les ventes (30 + 50 + 100 = 180 €), on compterait le blé trois fois !</div>
+<div class="clair"><b>« Intérieur »</b> <span class="hc">pour comprendre</span> Le PIB de la France compte tout ce qui est produit <b>sur le territoire français</b>, même par une entreprise étrangère (l’usine Toyota d’Onnaing compte dans le PIB français).</div>
+
+<h4>Ce que le PIB ne compte pas</h4><ul>
+<li>Le calcul du PIB prend en compte <b>uniquement ce qui est déclaré à l’État</b>. Il rate de nombreuses activités :<ul>
+<li>le <b>travail non rémunéré</b> que l’on fait pour nous (ménage, cuisine, bricolage à la maison)</li>
+<li>le <b>bénévolat</b></li>
+<li>l’<b>autoconsommation</b> (on consomme ce qu’on produit soi-même, comme les légumes de son potager)</li>
+<li>la <b>production payée en liquide et non déclarée</b> (le travail « au black »)</li>
+<li>les <b>activités illégales</b></li></ul></li></ul>
+<div class="ex"><b>Exemple</b> Tu paies quelqu’un pour faire ton ménage, en le déclarant : ça entre dans le PIB. Tu le fais toi-même : même travail, mais ça n’entre pas dans le PIB.</div>
+
+<h4>Ce que le PIB oublie</h4><ul>
+<li>Les <b>dégâts causés à l’environnement</b></li>
+<li>Les <b>richesses naturelles</b> ou leur <b>épuisement</b></li>
+<li>L’<b>impact d’une catastrophe naturelle, d’une guerre</b>, etc.</li>
+<li>Le <b>bien-être</b>, les <b>loisirs</b>, le <b>niveau d’éducation</b>, la <b>sécurité</b>, la <b>liberté</b>…</li></ul>
+<div class="clair"><b>En clair</b> <span class="hc">pour comprendre</span> Le PIB compte ce qui est produit, pas ce qui est détruit. Une usine qui pollue une rivière fait monter le PIB, et la rivière polluée n’est retirée nulle part. Après une tempête, la reconstruction fait même <b>augmenter</b> le PIB. Un pays peut donc voir son PIB grimper sans que les gens vivent mieux.</div>
+<ul><li>Pour toutes ces raisons, certains pays et organismes internationaux ont développé des <b>indicateurs complémentaires au PIB</b>, qui insistent davantage sur des aspects <b>qualitatifs</b> et pas uniquement économiques</li></ul>
+
+<h4>L’IDH (indice de développement humain)</h4><ul>
+<li>Créé par le <b>Programme des Nations unies pour le développement (PNUD)</b>, afin de proposer une vision <b>plus fine et qualitative</b> de la situation d’un pays</li>
+<li>Il fait la synthèse de <b>3 séries de données</b> :<ul>
+<li>l’<b>espérance de vie à la naissance</b></li>
+<li>le <b>niveau d’instruction</b></li>
+<li>le <b>niveau de vie</b></li></ul></li></ul>
+<div class="memo"><b>Astuce mémo</b> L’IDH, ce sont les <b>3 S</b> : <b>S</b>anté (espérance de vie), <b>S</b>avoir (instruction), <b>S</b>ous (niveau de vie).</div>
+<div class="clair"><b>Ta recherche perso : le classement</b> <span class="hc">pour comprendre</span> Dans le Rapport sur le développement humain 2026 du PNUD, l’<b>Islande</b> est 1re. Dans le rapport précédent (2025), la France était 26e. L’IDH va de 0 à 1 : plus il est proche de 1, plus le pays est développé.</div>
+
+<h4>Le HPI (Happy Planet Index)</h4><ul>
+<li>L’« indice de la planète heureuse » combine <b>4 indicateurs</b> :<ul>
+<li>l’<b>empreinte écologique</b></li>
+<li>l’<b>espérance de vie</b></li>
+<li>le <b>degré de bien-être</b></li>
+<li>les <b>inégalités de revenus</b></li></ul></li>
+<li>Il place <b>en tête</b> les pays sur des <b>aspects qualitatifs</b> (vivre bien et longtemps sans détruire la planète), pas les plus riches</li></ul>
+<div class="memo"><b>Astuce mémo</b> Le HPI, ce sont les <b>4 É</b> : <b>É</b>cologie (empreinte), <b>É</b>sperance de vie, <b>É</b>tat de bien-être, <b>É</b>galité (les inégalités de revenus). Seul le HPI regarde l’<b>empreinte écologique</b>.</div>
+
+<h4>Le BNB (bonheur national brut)</h4><ul>
+<li>Lancé en <b>1972</b> par le roi <b>Jigme Singye Wangchuck</b>, roi du <b>Bhoutan</b> (petit pays de l’Himalaya)</li>
+<li>Il repose sur <b>4 grands piliers</b> :<ul>
+<li>la <b>croissance et le développement économique</b></li>
+<li>la <b>conservation de la culture</b></li>
+<li>la <b>sauvegarde de l’environnement</b></li>
+<li>la <b>gouvernance responsable</b></li></ul></li></ul>
+<div class="clair"><b>En clair</b> Le nom est un clin d’œil au PIB : au lieu de mesurer ce qu’on <b>produit</b> (produit intérieur brut), le Bhoutan veut mesurer le <b>bonheur</b> (bonheur national brut). L’économie reste un des piliers, mais pas le seul.</div>
+
+<table class="tbl"><tr><th></th><th>Qui ?</th><th>Ce qu’il mesure</th></tr>
+<tr><td><b>PIB</b></td><td>Comptabilité nationale</td><td>La somme des valeurs ajoutées produites dans le pays en un an</td></tr>
+<tr><td><b>IDH</b></td><td>PNUD (ONU)</td><td>Espérance de vie, instruction, niveau de vie</td></tr>
+<tr><td><b>HPI</b></td><td>Happy Planet Index</td><td>Empreinte écologique, espérance de vie, bien-être, inégalités de revenus</td></tr>
+<tr><td><b>BNB</b></td><td>Roi du Bhoutan, 1972</td><td>Économie, culture, environnement, gouvernance</td></tr></table>
+<div class="trap"><b>Pièges classiques</b> L’IDH vient du <b>PNUD</b> (pas du FMI). Le BNB, c’est <b>1972</b> et le <b>Bhoutan</b>. Et l’IDH a <b>3</b> composantes, le HPI et le BNB en ont <b>4</b>.</div>
+<div class="exam"><b>Au contrôle, on peut te demander</b><ul>
+<li>La définition du PIB et à quoi sert son taux de croissance</li>
+<li>Les activités que le PIB ne compte pas, et ce qu’il oublie</li>
+<li>Pourquoi on a créé des indicateurs complémentaires</li>
+<li>L’IDH (qui l’a créé, ses 3 données), le HPI (ses 4 indicateurs), le BNB (date, qui, 4 piliers)</li></ul></div>`,
+  lessons:[
+    {title:"Le PIB", ex:[
+      {t:"mcq", q:"Le PIB, c’est…", o:["La somme des valeurs ajoutées réalisées à l’intérieur d’un pays en un an","La somme de tous les salaires d’un pays","L’argent que l’État a dans ses caisses","La somme des ventes de toutes les entreprises"]},
+      {t:"fill", q:"Le taux de ___ du PIB est la mesure clé de la santé économique d’un pays.", o:["croissance","chômage","change","intérêt"]},
+      {t:"mcq", q:"Agriculteur : VA 30 €. Meunier : VA 20 €. Boulanger : VA 50 €. Que vaut leur contribution au PIB ?", o:["100 €","180 €","50 €","30 €"], ex:"On additionne les valeurs ajoutées : 30 + 20 + 50."},
+      {t:"type", q:"Que veut dire PIB ? (3 mots)", a:["produit interieur brut","le produit interieur brut"], ph:"P… I… B…"},
+      {t:"tf", q:"Le PIB ne prend en compte que ce qui est déclaré à l’État.", a:true},
+      {t:"mcq", q:"Pourquoi additionne-t-on les valeurs ajoutées plutôt que les ventes ?", o:["Pour ne pas compter plusieurs fois les mêmes produits","Parce que les ventes sont secrètes","Parce que c’est plus rapide à calculer","Pour exclure les entreprises étrangères"]}
+    ]},
+    {title:"Ce que le PIB rate", ex:[
+      {t:"mcq", q:"Laquelle de ces activités est comptée dans le PIB ?", o:["Une coupe de cheveux payée et déclarée chez le coiffeur","Les tomates de ton potager","Une journée de bénévolat","La vaisselle faite à la maison"]},
+      {t:"pairs", q:"Associe chaque activité à ce qu’elle est", p:[["Manger les légumes de son jardin","autoconsommation"],["Aider aux Restos du cœur","bénévolat"],["Repeindre son salon soi-même","travail non rémunéré"],["Un chantier payé en liquide","non déclaré"]]},
+      {t:"tf", q:"Le PIB tient compte des dégâts causés à l’environnement.", a:false, ex:"C’est justement une des choses que le PIB oublie."},
+      {t:"mcq", q:"Que le PIB oublie-t-il aussi, selon le cours ?", o:["Le bien-être, les loisirs, l’éducation, la sécurité, la liberté","Les salaires","La production des usines","Les ventes des magasins"]},
+      {t:"fill", q:"Les indicateurs complémentaires insistent davantage sur des aspects ___.", o:["qualitatifs","financiers","militaires","quantitatifs"]},
+      {t:"tf", q:"Les activités illégales ne sont pas comptées dans le PIB (dans ton cours).", a:true}
+    ]},
+    {title:"IDH, HPI, BNB", ex:[
+      {t:"mcq", q:"Qui a créé l’IDH ?", o:["Le PNUD (Programme des Nations unies pour le développement)","Le FMI","Le roi du Bhoutan","L’INSEE"]},
+      {t:"mcq", q:"Laquelle n’est PAS une des 3 données de l’IDH ?", o:["L’empreinte écologique","L’espérance de vie à la naissance","Le niveau d’instruction","Le niveau de vie"], ex:"L’empreinte écologique, c’est dans le HPI."},
+      {t:"pairs", q:"Associe chaque indicateur à ce qui le caractérise", p:[["PIB","somme des valeurs ajoutées"],["IDH","espérance de vie, instruction, niveau de vie"],["HPI","empreinte écologique, bien-être, inégalités"],["BNB","Bhoutan, 1972"]]},
+      {t:"fill", q:"Le HPI combine ___ indicateurs.", o:["4","3","2","6"]},
+      {t:"mcq", q:"En quelle année a été lancé le bonheur national brut ?", o:["1972","1990","1944","2006"]},
+      {t:"type", q:"Dans quel pays le BNB a-t-il été lancé ?", a:["bhoutan","le bhoutan","bhutan"], ph:"un pays de l’Himalaya…"},
+      {t:"order", q:"Classe ces indicateurs du MOINS de composantes (case 1) au PLUS de composantes. (Le PIB compte pour une seule mesure.)", ends:["1️⃣ Le moins","Le plus 🔢"], o:["PIB","IDH","HPI"]},
+      {t:"mcq", q:"Lequel n’est PAS un pilier du BNB ?", o:["La puissance militaire","La conservation de la culture","La sauvegarde de l’environnement","La gouvernance responsable"]},
+      {t:"tf", q:"Le HPI place en tête les pays les plus riches.", a:false, ex:"Il place en tête les pays sur des aspects qualitatifs : bien-être, espérance de vie, faible empreinte écologique."}
+    ]}
+  ]
+},
+{
+  title:"Les déséquilibres économiques", sub:"Séance 3 · inflation, chômage", c:"#E0533D", cd:"#8A2414",
+  guide:`<p class="lead"><b>L’idée en une phrase :</b> parfois l’économie se dérègle : les prix s’envolent (<b>inflation</b>), des gens ne trouvent pas de travail (<b>chômage</b>), un pays achète bien plus à l’étranger qu’il ne vend (<b>déséquilibre commercial</b>). L’État peut alors intervenir.</p>
+
+<h4>Qu’est-ce qu’un déséquilibre ?</h4><ul>
+<li>Un <b>déséquilibre</b> est une <b>situation globale qui perturbe le fonctionnement normal de l’économie</b></li>
+<li>Les principaux : l’<b>inflation</b>, le <b>chômage</b>, le <b>déséquilibre commercial extérieur</b></li>
+<li>Ils posent problème car ils touchent l’<b>emploi</b>, le <b>pouvoir d’achat</b> et la <b>compétitivité</b> d’un pays</li>
+<li>L’État peut alors intervenir par des <b>politiques économiques</b> pour tenter de rétablir les grands équilibres</li></ul>
+<div class="clair"><b>Le déséquilibre commercial extérieur</b> <span class="hc">pour comprendre</span> Ton cours le cite sans le détailler. Un pays est en <b>déficit commercial</b> quand il <b>importe</b> (achète à l’étranger) plus qu’il n’<b>exporte</b> (vend à l’étranger). La différence exportations − importations s’appelle la <b>balance commerciale</b>.</div>
+
+<h4>L’inflation : définition</h4><ul>
+<li>L’<b>inflation</b> est la <b>hausse générale et durable des prix</b> des biens et des services</li>
+<li>En France, elle est mesurée par l’<b>INSEE</b> à partir des <b>prix à la consommation</b> : cet indice suit l’évolution des prix d’un <b>ensemble représentatif de biens et services consommés par un ménage</b> (un « panier »)</li></ul>
+<div class="ex"><b>Exemple</b> Le « panier » de l’INSEE coûte 100 € cette année et 104 € l’année prochaine : l’inflation est de <b>4 %</b>. Attention : si seul le prix des fraises grimpe en hiver, ce n’est pas de l’inflation. Il faut une hausse <b>générale</b> (presque tout augmente) et <b>durable</b> (ça dure).</div>
+
+<h4>Les causes de l’inflation</h4>
+<table class="tbl"><tr><th>Type</th><th>Quand ?</th><th>Exemple</th></tr>
+<tr><td><b>Inflation par la demande</b></td><td>La demande des consommateurs <b>dépasse la capacité de production</b> des entreprises</td><td>Tout le monde veut la nouvelle console, il n’y en a pas assez : les prix montent</td></tr>
+<tr><td><b>Inflation par les coûts</b></td><td>Les <b>coûts de production</b> des entreprises augmentent</td><td>Le prix de l’énergie flambe : le boulanger paie son four plus cher et augmente le prix du pain</td></tr>
+<tr><td><b>Inflation monétaire</b></td><td>La <b>masse monétaire</b> en circulation (l’ensemble des moyens de paiement) augmente de manière <b>excessive</b></td><td>Il y a beaucoup plus d’argent qu’avant pour acheter la même quantité de produits</td></tr></table>
+
+<h4>Les conséquences de l’inflation</h4><ul>
+<li>Si le taux d’inflation dépasse l’augmentation des revenus, le <b>pouvoir d’achat</b> des ménages <b>baisse</b></li>
+<li>Elle <b>pénalise le commerce extérieur</b></li>
+<li>Elle entraîne une <b>hausse des taux d’intérêt</b>, ce qui <b>freine le recours au crédit et l’investissement</b></li></ul>
+<div class="ex"><b>Exemple</b> Ton salaire augmente de 2 %, mais les prix augmentent de 5 % : avec ton salaire, tu peux acheter <b>moins</b> de choses qu’avant. Ton pouvoir d’achat baisse.</div>
+<div class="clair"><b>Pourquoi le commerce extérieur ?</b> <span class="hc">pour comprendre</span> Si les prix montent plus vite en France qu’ailleurs, les produits français deviennent plus chers que ceux des autres pays : ils se vendent moins bien à l’étranger.</div>
+<ul><li><b>Pour lutter</b>, l’État peut <b>réduire ses dépenses</b> ou <b>augmenter ses recettes</b> au moyen de la <b>fiscalité</b> (les impôts). Dans les deux cas, l’objectif est de <b>limiter les dépenses des agents économiques</b> pour <b>limiter la demande</b> de biens et services</li></ul>
+
+<h4>Le chômage : définition</h4><ul>
+<li>Le <b>chômage</b> correspond à une situation où l’<b>offre de travail est supérieure à la demande de travail</b></li>
+<li>Selon le <b>Bureau international du travail (BIT)</b>, un chômeur est une personne :<ul>
+<li><b>sans travail</b></li><li><b>disponible</b> pour travailler</li><li>qui <b>recherche activement</b> un emploi</li></ul></li></ul>
+<div class="trap"><b>LE piège du chapitre</b> En économie, ce sont les <b>travailleurs</b> qui <b>offrent</b> leur travail, et les <b>entreprises</b> qui <b>demandent</b> du travail (elles cherchent des salariés). Donc chômage = plus de gens qui offrent leur travail que de postes demandés par les entreprises : <b>offre de travail &gt; demande de travail</b>. C’est l’inverse du langage courant, où l’on parle d’« offre d’emploi » de l’entreprise.</div>
+<div class="sch">TAUX DE CHÔMAGE = NOMBRE DE CHÔMEURS ÷ POPULATION ACTIVE × 100</div>
+<div class="ex"><b>Exemple de calcul</b> Dans une ville, 2 000 chômeurs pour une population active de 25 000 personnes : 2 000 ÷ 25 000 × 100 = <b>8 %</b>.
+<br><span class="hc">pour comprendre</span> La <b>population active</b>, ce sont les personnes qui ont un emploi <b>plus</b> les chômeurs. Un étudiant qui ne cherche pas de travail n’est ni chômeur, ni dans la population active.</div>
+
+<h4>Les causes du chômage</h4><ul>
+<li>L’<b>arrivée au terme d’un emploi précaire</b> (fin de CDD, fin de mission d’intérim)</li>
+<li>La <b>rigidité du marché du travail</b>, due à un manque d’adaptation de l’emploi et de sa rémunération</li>
+<li>Un <b>niveau d’activité insuffisant</b> (les entreprises produisent moins, donc embauchent moins)</li>
+<li>Une <b>inadéquation</b> entre l’offre et la demande de travail, due à une <b>pénurie de main-d’œuvre qualifiée</b> (les postes existent, mais pas les compétences)</li>
+<li>Le <b>recul de l’âge de départ à la retraite</b></li></ul>
+
+<h4>Les mesures contre le chômage</h4>
+<table class="tbl"><tr><th>Mesures</th><th>Ce qu’elles font</th><th>Exemples</th></tr>
+<tr><td><b>Actives</b></td><td>Elles <b>incitent à reprendre une activité professionnelle</b>, à <b>se former</b>, elles <b>soutiennent l’emploi</b></td><td>Formations, aides à l’embauche</td></tr>
+<tr><td><b>Passives</b></td><td>Elles permettent de <b>faire face financièrement</b> à la période de chômage, ou soutiennent le <b>retrait de l’activité</b></td><td>Allocations chômage, préretraites</td></tr></table>
+<div class="memo"><b>Astuce mémo</b> <b>Active</b> = on agit pour <b>retrouver</b> un emploi. <b>Passive</b> = on aide à <b>tenir</b> pendant le chômage.</div>
+<div class="exam"><b>Au contrôle, on peut te demander</b><ul>
+<li>La définition d’un déséquilibre et les 3 principaux déséquilibres</li>
+<li>La définition de l’inflation, qui la mesure, ses 3 causes et ses conséquences</li>
+<li>Comment l’État peut lutter contre l’inflation</li>
+<li>La définition du chômage (BIT), le calcul du taux de chômage</li>
+<li>Les causes du chômage, les mesures actives et passives</li></ul></div>`,
+  lessons:[
+    {title:"L’inflation", ex:[
+      {t:"mcq", q:"L’inflation, c’est…", o:["La hausse générale et durable des prix","La hausse du prix d’un seul produit","La baisse des salaires","La hausse du nombre de chômeurs"]},
+      {t:"mcq", q:"En France, qui mesure l’inflation ?", o:["L’INSEE","Le FMI","La Banque mondiale","Le Parlement"]},
+      {t:"pairs", q:"Associe chaque cause à son type d’inflation", p:[["La demande dépasse la capacité de production","inflation par la demande"],["Les coûts de production augmentent","inflation par les coûts"],["Trop de moyens de paiement en circulation","inflation monétaire"]]},
+      {t:"mcq", q:"Le prix du pétrole double, les transporteurs augmentent leurs tarifs. C’est une inflation…", o:["Par les coûts","Par la demande","Monétaire","Importée de la Lune"]},
+      {t:"mcq", q:"Ton salaire augmente de 2 %, les prix de 6 %. Ton pouvoir d’achat…", o:["Baisse","Augmente","Ne bouge pas","Double"]},
+      {t:"tf", q:"L’inflation entraîne une hausse des taux d’intérêt, ce qui freine le crédit et l’investissement.", a:true},
+      {t:"fill", q:"Pour lutter contre l’inflation, l’État peut réduire ses dépenses ou augmenter ses recettes grâce à la ___.", o:["fiscalité","publicité","mondialisation","consommation"], ex:"Le but : limiter la demande de biens et services."},
+      {t:"type", q:"Comment appelle-t-on l’ensemble des moyens de paiement en circulation ? (2 mots)", a:["masse monetaire","la masse monetaire"], ph:"la ___ monétaire"}
+    ]},
+    {title:"Le chômage", ex:[
+      {t:"mcq", q:"Le chômage correspond à une situation où…", o:["L’offre de travail est supérieure à la demande de travail","La demande de travail est supérieure à l’offre de travail","Les prix augmentent","Les entreprises manquent de clients"], ex:"Ce sont les travailleurs qui offrent leur travail."},
+      {t:"mcq", q:"Selon le BIT, laquelle de ces personnes est chômeuse ?", o:["Léa : sans emploi, disponible, envoie des CV chaque semaine","Tom : étudiant, ne cherche pas de travail","Sami : en CDI à temps plein","Inès : retraitée"]},
+      {t:"order", q:"Remets la formule du taux de chômage dans l’ordre.", ends:["Début","Fin"], o:["Nombre de chômeurs","÷ population active","× 100"]},
+      {t:"mcq", q:"1 500 chômeurs, population active de 20 000 personnes. Taux de chômage ?", o:["7,5 %","15 %","13,3 %","75 %"], ex:"1 500 ÷ 20 000 × 100 = 7,5 %."},
+      {t:"tf", q:"Une pénurie de main-d’œuvre qualifiée peut créer du chômage.", a:true, ex:"C’est l’inadéquation entre l’offre et la demande de travail."},
+      {t:"pairs", q:"Associe chaque mesure à son type", p:[["Une formation pour changer de métier","active : se former"],["Une aide à l’embauche","active : soutenir l’emploi"],["L’allocation chômage","passive : tenir financièrement"],["Une préretraite","passive : retrait de l’activité"]]},
+      {t:"mcq", q:"Laquelle n’est PAS une cause du chômage citée dans le cours ?", o:["La hausse du pouvoir d’achat","La fin d’un emploi précaire","Un niveau d’activité insuffisant","Le recul de l’âge de départ à la retraite"]},
+      {t:"type", q:"Que veut dire le sigle BIT ? (4 mots)", a:["bureau international du travail","le bureau international du travail"], ph:"Bureau…"}
+    ]}
+  ]
+},
+{
+  title:"Les politiques économiques", sub:"Séance 4 · budgétaire, monétaire, structurelle", c:"#2FBF7A", cd:"#126B40",
+  guide:`<p class="lead"><b>L’idée en une phrase :</b> pour corriger les déséquilibres, les pouvoirs publics ont deux grandes boîtes à outils : agir <b>vite et à court terme</b> (politique <b>conjoncturelle</b> : le budget de l’État, les taux de la banque centrale) ou <b>en profondeur et à long terme</b> (politique <b>structurelle</b>).</p>
+
+<h4>La politique économique</h4><ul>
+<li>La <b>politique économique</b> désigne l’<b>ensemble des décisions prises par les pouvoirs publics</b> afin d’<b>atteindre certains objectifs économiques</b> grâce à l’utilisation de <b>divers instruments</b></li>
+<li>Il existe <b>deux grands types</b> de politiques économiques : les politiques <b>conjoncturelles</b> et les politiques <b>structurelles</b></li></ul>
+<table class="tbl"><tr><th></th><th>Conjoncturelle</th><th>Structurelle</th></tr>
+<tr><td><b>Durée</b></td><td><b>Court terme</b></td><td><b>Long terme</b></td></tr>
+<tr><td><b>But</b></td><td><b>Réguler l’activité économique</b></td><td>Agir sur les <b>structures économiques</b> du pays et le <b>fonctionnement des marchés</b></td></tr>
+<tr><td><b>Outils</b></td><td>Politique <b>budgétaire</b> et politique <b>monétaire</b></td><td>Réformes en profondeur</td></tr></table>
+<div class="clair"><b>En clair</b> La <b>conjoncture</b>, c’est la situation économique du moment (croissance, inflation, chômage en ce moment). Une politique <b>conjoncturelle</b> réagit à la situation du moment, comme un pilote qui corrige sa trajectoire. Une politique <b>structurelle</b> change la machine elle-même, et ses effets prennent des années.</div>
+
+<h4>La politique budgétaire</h4><ul>
+<li>C’est l’<b>ensemble des mesures prises par les pouvoirs publics pour réguler l’activité économique par l’utilisation de leur budget</b></li>
+<li>Le <b>budget de l’État</b> est <b>voté par le Parlement</b>, qui <b>prévoit et autorise les ressources et les dépenses</b> de l’État <b>chaque année</b></li>
+<li>Le budget s’appelle la <b>loi de finances</b></li>
+<li>Deux grands types d’objectifs :<ul>
+<li>la politique de <b>relance</b> : <b>soutenir l’activité économique</b></li>
+<li>la politique de <b>rigueur</b> : <b>limiter les déficits publics</b>, <b>réduire l’endettement</b> de l’État ou <b>lutter contre l’inflation</b></li></ul></li></ul>
+<table class="tbl"><tr><th></th><th>Relance</th><th>Rigueur</th></tr>
+<tr><td><b>Objectif</b></td><td>Soutenir l’activité</td><td>Limiter les déficits, réduire la dette, lutter contre l’inflation</td></tr>
+<tr><td><b>Comment ?</b> <span class="hc">pour comprendre</span></td><td>L’État <b>dépense plus</b> (grands travaux, aides) ou <b>baisse les impôts</b></td><td>L’État <b>dépense moins</b> ou <b>augmente les impôts</b></td></tr></table>
+<div class="ex"><b>Exemple</b> <span class="hc">pour comprendre</span> Pendant le Covid (2020), l’État a payé le chômage partiel et aidé les entreprises pour soutenir l’activité : c’est de la <b>relance</b>.</div>
+
+<h4>La politique monétaire</h4><ul>
+<li>C’est l’action par laquelle la <b>banque centrale</b> agit sur la <b>quantité de monnaie en circulation</b> et sur les <b>conditions de financement</b> de l’économie</li>
+<li>Au sein de l’<b>Union économique et monétaire</b> (la zone euro), c’est la <b>BCE</b> (Banque centrale européenne) qui mène la politique monétaire pour ses pays membres</li>
+<li>Objectif : assurer la <b>stabilité des prix</b>, avec une <b>cible d’inflation autour de 2 %</b>, pour garantir le <b>pouvoir d’achat de la monnaie</b> des agents économiques</li>
+<li>Deux politiques monétaires :<ul>
+<li><b>relance</b> : <b>diminuer les taux d’intérêt</b> pour <b>encourager les crédits</b> et <b>favoriser la croissance</b></li>
+<li><b>rigueur</b> : <b>augmenter les taux d’intérêt</b> pour <b>diminuer les crédits</b> et le <b>taux d’inflation</b></li></ul></li></ul>
+<div class="warn">Ton cours dit « une inflation inférieure à 2 % ». C’était l’ancienne formule de la BCE. Depuis 2021, elle vise 2 % pile, à moyen terme. Au contrôle, écris ce que dit ton prof.</div>
+<div class="sch">TAUX ↓ → CRÉDIT MOINS CHER → PLUS D’EMPRUNTS → PLUS DE CROISSANCE (RELANCE)</div>
+<div class="sch">TAUX ↑ → CRÉDIT PLUS CHER → MOINS D’EMPRUNTS → MOINS D’INFLATION (RIGUEUR)</div>
+<div class="ex"><b>Exemple</b> <span class="hc">pour comprendre</span> En 2022-2023, l’inflation grimpe en Europe : la BCE <b>augmente</b> fortement ses taux. Les crédits immobiliers deviennent plus chers, les gens empruntent moins, la demande ralentit : c’est une politique monétaire de <b>rigueur</b>.</div>
+<div class="trap"><b>Ne mélange pas</b> <b>Budgétaire</b> = l’<b>État</b> et son <b>budget</b> (voté par le Parlement). <b>Monétaire</b> = la <b>banque centrale</b> (la BCE) et les <b>taux d’intérêt</b>. Le gouvernement français ne fixe pas les taux, la BCE ne vote pas le budget.</div>
+
+<h4>La politique structurelle</h4><ul>
+<li>C’est l’<b>action de l’État à long terme</b>, qui vise à <b>agir sur les structures économiques du pays</b> et le <b>fonctionnement des différents marchés</b></li></ul>
+<div class="ex"><b>Exemples</b> <span class="hc">pour comprendre</span> Une réforme de la formation professionnelle, un grand plan pour la recherche ou le numérique, une réforme des retraites, une loi qui ouvre un marché à la concurrence. On ne voit pas l’effet en trois mois, mais elles changent l’économie sur des années.</div>
+<div class="exam"><b>Au contrôle, on peut te demander</b><ul>
+<li>La définition de la politique économique et ses 2 grands types</li>
+<li>La différence conjoncturelle / structurelle</li>
+<li>La politique budgétaire : définition, loi de finances, relance et rigueur</li>
+<li>La politique monétaire : définition, rôle de la BCE, objectif, relance et rigueur</li></ul></div>`,
+  lessons:[
+    {title:"Conjoncturel ou structurel ?", ex:[
+      {t:"mcq", q:"La politique économique, c’est…", o:["L’ensemble des décisions des pouvoirs publics pour atteindre des objectifs économiques","Le programme d’un parti politique","La stratégie d’une entreprise","Le budget d’un ménage"]},
+      {t:"pairs", q:"Associe chaque politique à sa caractéristique", p:[["Politique conjoncturelle","court terme, réguler l’activité"],["Politique structurelle","long terme, structures et marchés"]]},
+      {t:"tf", q:"La politique budgétaire et la politique monétaire sont des outils de la politique conjoncturelle.", a:true},
+      {t:"mcq", q:"Une réforme de la formation professionnelle dont les effets prendront des années, c’est une politique…", o:["Structurelle","Conjoncturelle","Monétaire","De rigueur"]},
+      {t:"fill", q:"La politique structurelle agit sur les structures économiques du pays et le fonctionnement des différents ___.", o:["marchés","ménages","impôts","taux"]},
+      {t:"type", q:"Comment appelle-t-on la politique à COURT terme qui vise à réguler l’activité ?", a:["conjoncturelle","politique conjoncturelle","la politique conjoncturelle"], ph:"la politique…"}
+    ]},
+    {title:"Budget & monnaie", ex:[
+      {t:"mcq", q:"Qui vote le budget de l’État ?", o:["Le Parlement","La BCE","L’INSEE","Le FMI"]},
+      {t:"type", q:"Comment s’appelle le budget de l’État ? (3 mots)", a:["loi de finances","la loi de finances","loi de finance"], ph:"la loi de…"},
+      {t:"pairs", q:"Associe chaque politique budgétaire à son objectif", p:[["Relance","soutenir l’activité économique"],["Rigueur","limiter les déficits et l’endettement"]]},
+      {t:"mcq", q:"Qui mène la politique monétaire de la zone euro ?", o:["La BCE (Banque centrale européenne)","Le gouvernement français","La Banque mondiale","L’OMC"]},
+      {t:"mcq", q:"La BCE veut faire baisser l’inflation. Que fait-elle ?", o:["Elle augmente les taux d’intérêt","Elle baisse les taux d’intérêt","Elle vote une loi de finances","Elle baisse les impôts"], ex:"Taux plus hauts → crédit plus cher → moins de crédits → moins d’inflation."},
+      {t:"tf", q:"Une politique monétaire de relance diminue les taux d’intérêt pour encourager les crédits.", a:true},
+      {t:"order", q:"Politique monétaire de relance : remets la chaîne dans l’ordre.", ends:["🏦 Décision","Effet 📈"], o:["La BCE baisse ses taux","Le crédit devient moins cher","Les agents empruntent plus","La croissance est favorisée"]},
+      {t:"fill", q:"L’objectif de la BCE est d’assurer la stabilité des ___.", o:["prix","salaires","exportations","impôts"]},
+      {t:"tf", q:"C’est le Parlement français qui fixe les taux d’intérêt de la BCE.", a:false, ex:"Les taux, c’est la banque centrale. Le Parlement vote le budget."}
+    ]}
+  ]
+}
+];
+
+/* ---------- les mondes du cours d'économie ---------- */
+const EF = 'font-family="Nunito,system-ui,sans-serif" font-weight="900"';
+const ECO_WORLDS = [
+{
+  name:'La Ville des Agents', ico:'🏘️', c:'#0FA958', nodes:[22,50,78], spawn:90,
+  intro:'La Ville des Agents. Ménages, entreprises, banques, mairie… Ici tout le monde prend des décisions. Toi, tu révises.',
+  props:[
+    {id:'e_menage', x:61, y:128, t:'Les ménages', f:'Une personne seule ou plusieurs personnes dans le même logement. Elles consomment et épargnent. Revenus : travail, patrimoine, transferts.'},
+    {id:'e_usine', x:134, y:146, t:'Les entreprises', f:'Elles produisent des biens et services marchands. CA = quantités × prix. VA = production − consommations intermédiaires.'},
+    {id:'e_banque', x:206, y:136, t:'Les sociétés financières', f:'Banques, crédit, assurances. Les banques : collecter l’épargne, accorder des crédits, fournir des moyens de paiement.'},
+    {id:'e_mairie', x:273, y:126, t:'Les administrations publiques', f:'Services non marchands et redistribution. 3 catégories : centrale (l’État), locales (commune, département, région), sécurité sociale.'},
+    {id:'e_asso', x:330, y:172, t:'Les ISBLSM', f:'Organismes privés sans but lucratif au service des ménages. Ressources : cotisations, dons, subventions, mécénat (le don d’une entreprise).'},
+    {id:'e_globe', x:380, y:160, t:'Le reste du monde', f:'Tous les agents non résidents en relation avec les résidents : échanges internationaux de biens, services et capitaux.'}
+  ],
+  scene:()=>`<defs><linearGradient id="ge0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04201A"/><stop offset=".55" stop-color="#0F6A52"/><stop offset="1" stop-color="#F2CF85"/></linearGradient></defs>
+    <rect width="400" height="320" fill="url(#ge0)"/><circle cx="318" cy="118" r="38" fill="#FFE3A3" opacity=".8"/>
+    ${skyline(21,228,40,110,'#0B3B2D',18,36)}
+    <g class="drift" ${EF} fill="#F2C230" opacity=".5"><text x="40" y="70" font-size="18">€</text><text x="150" y="52" font-size="14" style="animation-delay:-3s">€</text><text x="250" y="78" font-size="16" style="animation-delay:-5s">€</text><text x="372" y="60" font-size="12" style="animation-delay:-2s">€</text></g>
+    <rect x="0" y="228" width="400" height="12" fill="#123B2F"/><rect x="0" y="240" width="400" height="80" fill="#071A14"/>
+    <g fill="#1F4A3C"><rect x="20" y="296" width="30" height="4"/><rect x="90" y="296" width="30" height="4"/><rect x="160" y="296" width="30" height="4"/><rect x="230" y="296" width="30" height="4"/><rect x="300" y="296" width="30" height="4"/></g>
+    ${prop('e_menage',`<path d="M22 178 L61 140 L100 178Z" fill="#0A2A20" stroke="#000" stroke-width="1.5"/><rect x="30" y="176" width="62" height="52" fill="#164A39" stroke="#000" stroke-width="1.5"/><rect x="54" y="198" width="14" height="30" fill="#F2C230" stroke="#000"/><rect x="36" y="186" width="13" height="11" fill="#FFE08A" stroke="#000"/><rect x="74" y="186" width="13" height="11" fill="#FFE08A" stroke="#000"/><rect x="80" y="148" width="8" height="18" fill="#0A2A20" stroke="#000"/>`)}
+    ${prop('e_usine',`<rect x="150" y="116" width="10" height="56" fill="#0E3328" stroke="#000"/><g class="smoke" fill="#DDE8E2" opacity=".55"><circle cx="156" cy="104" r="7"/><circle cx="166" cy="92" r="9"/><circle cx="178" cy="78" r="11"/></g><path d="M106 228 V180 L124 166 V180 L142 166 V180 L160 166 V180 L168 180 V228Z" fill="#1A5A44" stroke="#000" stroke-width="1.5"/><g fill="#FFCB6B"><rect x="114" y="194" width="10" height="9"/><rect x="132" y="194" width="10" height="9"/><rect x="150" y="194" width="10" height="9"/></g><rect x="124" y="210" width="20" height="18" fill="#0A2A20"/>`)}
+    ${prop('e_banque',`<path d="M176 170 L206 148 L236 170Z" fill="#E9E2D0" stroke="#000" stroke-width="1.5"/><rect x="180" y="170" width="52" height="58" fill="#D8D0BC" stroke="#000" stroke-width="1.5"/><g fill="#B8AE96" stroke="#000" stroke-width=".8"><rect x="186" y="176" width="6" height="46"/><rect x="198" y="176" width="6" height="46"/><rect x="210" y="176" width="6" height="46"/><rect x="222" y="176" width="6" height="46"/></g><circle cx="206" cy="162" r="6" fill="#0FA958" stroke="#000"/><text x="206" y="165.5" text-anchor="middle" font-size="9" ${EF} fill="#fff">€</text><rect x="178" y="222" width="56" height="6" fill="#B8AE96" stroke="#000"/>`)}
+    ${prop('e_mairie',`<rect x="248" y="152" width="50" height="76" fill="#2A4A6A" stroke="#000" stroke-width="1.5"/><path d="M244 154 h58 l-6 -10 h-46z" fill="#1E3A56" stroke="#000"/><circle cx="273" cy="166" r="7" fill="#F4F0E6" stroke="#000"/><path d="M273 162 v4 l3 2" stroke="#000" stroke-width="1.2" fill="none"/><g fill="#FFE08A"><rect x="254" y="182" width="10" height="12"/><rect x="282" y="182" width="10" height="12"/></g><rect x="265" y="204" width="16" height="24" fill="#12263A"/><path d="M273 144 v-28" stroke="#111" stroke-width="2"/><rect x="274" y="116" width="7" height="12" fill="#2A49C8"/><rect x="281" y="116" width="7" height="12" fill="#fff"/><rect x="288" y="116" width="7" height="12" fill="#E5122E"/><text x="273" y="202" text-anchor="middle" font-size="6.5" ${EF} fill="#fff">MAIRIE</text>`)}
+    ${prop('e_asso',`<path d="M304 228 L330 186 L356 228Z" fill="#E0533D" stroke="#000" stroke-width="1.5"/><path d="M330 186 L322 228 M330 186 L338 228" stroke="#8A2414" stroke-width="1"/><path d="M330 204 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4z" fill="#fff" stroke="#000" stroke-width=".8"/><text x="330" y="226" text-anchor="middle" font-size="7" ${EF} fill="#fff">ASSO</text>`)}
+    ${prop('e_globe',`<path d="M380 176 v52" stroke="#111" stroke-width="3"/><circle cx="380" cy="160" r="16" fill="#1F6FC8" stroke="#000" stroke-width="1.5"/><path d="M370 150 q6 4 4 10 q-6 2 -6 8 M386 148 q-4 8 4 12 q4 6 -2 10" fill="#3FB16A" stroke="#0A3A20" stroke-width=".8"/><ellipse cx="380" cy="160" rx="16" ry="6" fill="none" stroke="#fff" stroke-width=".8" opacity=".6"/>`)}
+    ${WJ(170,36,'ガヤガヤ',14,-6)}`
+},
+{
+  name:'Le Port Mondial', ico:'🚢', c:'#12B5A0', nodes:[22,50,78], spawn:8,
+  intro:'Le Port Mondial. Conteneurs, filiales, Bourse, FMI… Le monde entier est branché sur le même circuit.',
+  props:[
+    {id:'e_circuit', x:55, y:118, t:'Flux réels et monétaires', f:'Flux réel : biens, services, travail. Flux monétaire : la monnaie qui les paie. Ils vont en sens inverse. Le circuit : une représentation simplifiée des échanges.'},
+    {id:'e_navire', x:168, y:168, t:'La mondialisation', f:'L’intensification des échanges et des interdépendances entre les économies du monde. Favorisée par les transports, les télécoms, la baisse de certaines barrières commerciales, les capitaux.'},
+    {id:'e_bourse', x:258, y:66, t:'La globalisation financière', f:'L’intégration croissante des marchés financiers à l’échelle internationale : l’argent passe d’un pays à l’autre en quelques secondes.'},
+    {id:'e_filiale', x:304, y:120, t:'Les IDE', f:'Investissement direct à l’étranger : une entreprise investit dans une entreprise d’un autre pays pour une relation durable et une influence sur sa gestion.'},
+    {id:'e_sommet', x:372, y:176, t:'La régulation', f:'OMC : règles du commerce international. FMI : stabilité monétaire et financière, aide aux pays en difficulté. Banque mondiale : développement et lutte contre la pauvreté.'}
+  ],
+  scene:()=>`<defs><linearGradient id="ge1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031820"/><stop offset=".55" stop-color="#0D5A62"/><stop offset="1" stop-color="#F09A5C"/></linearGradient></defs>
+    <rect width="400" height="320" fill="url(#ge1)"/>${stars(41,18,90)}
+    <g class="drift"><path d="M60 46 l26 -4 l10 -8 l4 1 l-6 9 l14 -2 l3 2 l-14 4 l4 8 l-3 1 l-8 -7 l-26 4z" fill="#E8F4F2" opacity=".8"/></g>
+    <rect x="0" y="196" width="400" height="32" fill="#0A3E48"/><g stroke="#7FD8D0" stroke-width="1.6" opacity=".45" class="shimmer"><path d="M20 206 h40 M110 214 h30 M230 204 h50 M330 216 h40"/></g>
+    <rect x="0" y="228" width="400" height="12" fill="#2A3A3E"/><rect x="0" y="240" width="400" height="80" fill="#0E1A1C"/><g fill="#F2C230"><rect x="0" y="228" width="400" height="2"/></g>
+    ${prop('e_circuit',`<rect x="53" y="166" width="4" height="62" fill="#111"/><rect x="18" y="98" width="74" height="70" rx="6" fill="#071E22" stroke="#12B5A0" stroke-width="2.4"/><path d="M34 122 a22 16 0 0 1 42 0" fill="none" stroke="#7FE8DC" stroke-width="3"/><path d="M72 114 l6 9 l-10 1z" fill="#7FE8DC"/><path d="M76 142 a22 16 0 0 1 -42 0" fill="none" stroke="#F2C230" stroke-width="3"/><path d="M38 150 l-6 -9 l10 -1z" fill="#F2C230"/><text x="55" y="136" text-anchor="middle" font-size="7.5" ${EF} fill="#fff">CIRCUIT</text>`)}
+    ${prop('e_navire',`<g class="eco-bob"><path d="M108 200 h124 l-14 22 h-98z" fill="#1A1A22" stroke="#000" stroke-width="1.5"/><rect x="200" y="176" width="22" height="24" fill="#E9E2D0" stroke="#000"/><g stroke="#000" stroke-width=".8"><rect x="118" y="186" width="20" height="14" fill="#E0533D"/><rect x="138" y="186" width="20" height="14" fill="#12B5A0"/><rect x="158" y="186" width="20" height="14" fill="#F2C230"/><rect x="178" y="186" width="20" height="14" fill="#2A49C8"/><rect x="128" y="172" width="20" height="14" fill="#F2C230"/><rect x="148" y="172" width="20" height="14" fill="#E0533D"/><rect x="168" y="172" width="20" height="14" fill="#0FA958"/><rect x="138" y="158" width="20" height="14" fill="#2A49C8"/><rect x="158" y="158" width="20" height="14" fill="#12B5A0"/></g></g>`)}
+    ${prop('e_bourse',`<rect x="214" y="40" width="88" height="54" rx="4" fill="#06141A" stroke="#7FE8DC" stroke-width="2"/><path d="M222 82 l14 -10 l10 6 l14 -18 l12 8 l20 -20" fill="none" stroke="#3CE584" stroke-width="2.4"/><text x="258" y="54" text-anchor="middle" font-size="8" ${EF} fill="#fff">$ € ¥ £</text><path d="M258 94 v10" stroke="#7FE8DC" stroke-width="2"/>`)}
+    ${prop('e_filiale',`<rect x="282" y="96" width="44" height="132" fill="#163A44" stroke="#000" stroke-width="1.5"/>${windows(43,282,104,44,120,.5,'#FFE08A','#0E2A32')}<rect x="292" y="88" width="24" height="8" fill="#0E2A32" stroke="#000"/><text x="304" y="94" text-anchor="middle" font-size="6" ${EF} fill="#7FE8DC">FILIALE</text>`)}
+    <g stroke="#2A2A2A" stroke-width="3" fill="none"><path d="M240 228 V120 L274 120 M240 140 L274 120"/></g><path d="M262 120 v30" stroke="#444" stroke-width="1.2"/><rect x="256" y="150" width="12" height="9" fill="#E0533D" stroke="#000"/>
+    ${prop('e_sommet',`<g stroke="#111" stroke-width="2"><path d="M346 228 v-56 M372 228 v-64 M398 228 v-56"/></g><rect x="347" y="172" width="20" height="13" fill="#2A49C8" stroke="#000" stroke-width=".8"/><rect x="373" y="164" width="20" height="13" fill="#12B5A0" stroke="#000" stroke-width=".8"/><rect x="399" y="172" width="20" height="13" fill="#F2C230" stroke="#000" stroke-width=".8"/><g font-size="5.5" ${EF} fill="#fff"><text x="357" y="181" text-anchor="middle">OMC</text><text x="383" y="173" text-anchor="middle">FMI</text></g><text x="409" y="181" text-anchor="middle" font-size="5.5" ${EF} fill="#000">BM</text>`)}
+    ${WJ(120,134,'ザザーン',13,-6)}`
+},
+{
+  name:'La Tour du PIB', ico:'📊', c:'#D9A91F', nodes:[22,50,78], spawn:90,
+  intro:'La Tour du PIB. Plus elle monte, plus on produit. Mais elle ne mesure pas ton bonheur. Moi non plus, d’ailleurs.',
+  props:[
+    {id:'e_tour', x:200, y:64, t:'Le PIB', f:'La somme des valeurs ajoutées réalisées à l’intérieur d’un pays en un an. Son taux de croissance = la mesure clé de la santé économique.'},
+    {id:'e_potager', x:76, y:196, t:'Ce que le PIB rate', f:'Il ne compte que ce qui est déclaré : pas le travail non rémunéré, le bénévolat, l’autoconsommation (ce potager !), le travail au noir, les activités illégales.'},
+    {id:'e_temple', x:58, y:100, t:'Le BNB', f:'Bonheur national brut : lancé en 1972 par le roi du Bhoutan Jigme Singye Wangchuck. 4 piliers : économie, culture, environnement, gouvernance responsable.'},
+    {id:'e_podium', x:300, y:180, t:'L’IDH', f:'Créé par le PNUD. 3 données : espérance de vie à la naissance, niveau d’instruction, niveau de vie. En 2026 : l’Islande est 1re.'},
+    {id:'e_arbre', x:364, y:130, t:'Le HPI', f:'Happy Planet Index : empreinte écologique, espérance de vie, bien-être, inégalités de revenus. Il met en tête les pays qui vivent bien sans épuiser la planète.'}
+  ],
+  scene:()=>`<defs><linearGradient id="ge2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0A1E"/><stop offset=".6" stop-color="#2E2452"/><stop offset="1" stop-color="#7A4E26"/></linearGradient></defs>
+    <rect width="400" height="320" fill="url(#ge2)"/>${stars(57,26,150)}
+    ${skyline(58,228,30,80,'#1C1838',16,30)}
+    ${prop('e_temple',`<path d="M0 228 Q30 140 70 128 Q110 136 140 228Z" fill="#1A2A22"/><rect x="38" y="104" width="40" height="26" fill="#F4EEE0" stroke="#000" stroke-width="1.2"/><path d="M32 106 L58 90 L84 106Z" fill="#B8331E" stroke="#000"/><path d="M44 92 L58 80 L72 92Z" fill="#D9A91F" stroke="#000"/><rect x="50" y="114" width="16" height="16" fill="#7A2414"/><g fill="#B8331E"><rect x="40" y="110" width="6" height="5"/><rect x="70" y="110" width="6" height="5"/></g>`)}
+    ${prop('e_tour',`<g stroke="#000" stroke-width="1.5"><rect x="162" y="176" width="20" height="52" fill="#8A6A0A"/><rect x="186" y="140" width="20" height="88" fill="#B88A12"/><rect x="210" y="106" width="20" height="122" fill="#D9A91F"/><rect x="234" y="80" width="20" height="148" fill="#F2C230"/></g>${windows(61,234,84,20,140,.6,'#FFF3C4','#A07A10')}<path d="M162 168 L240 64" stroke="#3CE584" stroke-width="3"/><path d="M244 58 l-12 2 l8 9z" fill="#3CE584"/><text x="196" y="66" text-anchor="middle" font-size="18" ${EF} fill="#F2C230" stroke="#000" stroke-width=".8" class="neon">PIB</text>`)}
+    <rect x="0" y="228" width="400" height="12" fill="#3A2A18"/><rect x="0" y="240" width="400" height="80" fill="#1A120A"/>
+    ${prop('e_potager',`<rect x="44" y="214" width="66" height="14" fill="#4A2E14" stroke="#000"/><g fill="#3FB16A" stroke="#0A3A20" stroke-width=".8"><path d="M54 214 q-4 -12 2 -16 q4 6 -2 16z"/><path d="M70 214 q-4 -12 2 -16 q4 6 -2 16z"/><path d="M86 214 q-4 -12 2 -16 q4 6 -2 16z"/><path d="M100 214 q-4 -12 2 -16 q4 6 -2 16z"/></g><g fill="#E0533D"><circle cx="58" cy="208" r="3.5"/><circle cx="90" cy="206" r="3.5"/></g><path d="M112 222 h10 l4 -8 h-12z" fill="#7FA8C8" stroke="#000" stroke-width=".8"/>`)}
+    ${prop('e_podium',`<g stroke="#000" stroke-width="1.2"><rect x="286" y="190" width="28" height="38" fill="#F2C230"/><rect x="258" y="202" width="28" height="26" fill="#C8C8D0"/><rect x="314" y="210" width="28" height="18" fill="#C87A3A"/></g><g ${EF} font-size="12" fill="#000" text-anchor="middle"><text x="300" y="212">1</text><text x="272" y="220">2</text><text x="328" y="224">3</text></g><text x="300" y="184" text-anchor="middle" font-size="9" ${EF} fill="#F2C230">IDH</text>`)}
+    ${prop('e_arbre',`<rect x="360" y="170" width="8" height="58" fill="#3A2412" stroke="#000"/><circle cx="364" cy="146" r="30" fill="#2F8A4A" stroke="#000" stroke-width="1.5"/><circle cx="350" cy="134" r="10" fill="#3FB16A"/><circle cx="356" cy="146" r="2.4" fill="#000"/><circle cx="372" cy="146" r="2.4" fill="#000"/><path d="M354 154 q10 8 20 0" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/><text x="364" y="186" text-anchor="middle" font-size="7" ${EF} fill="#fff">HPI</text>`)}
+    ${WJ(108,60,'キラキラ',14,-8)}`
+},
+{
+  name:'Le Marché en Crise', ico:'📉', c:'#E0533D', nodes:[34,66], spawn:92,
+  intro:'Le Marché en Crise. Les prix grimpent, la file devant l’agence s’allonge. Ambiance.',
+  props:[
+    {id:'e_insee', x:132, y:72, t:'L’inflation', f:'La hausse générale et durable des prix. En France, l’INSEE la mesure avec l’indice des prix à la consommation (un panier représentatif).'},
+    {id:'e_etal', x:62, y:160, t:'Les 3 causes', f:'Par la demande (elle dépasse la capacité de production), par les coûts (ils augmentent), monétaire (trop de monnaie en circulation).'},
+    {id:'e_caddie', x:168, y:200, t:'Les conséquences', f:'Pouvoir d’achat en baisse si les prix montent plus vite que les revenus, commerce extérieur pénalisé, taux d’intérêt en hausse : moins de crédit et d’investissement.'},
+    {id:'e_agence', x:296, y:140, t:'Le chômage', f:'Offre de travail > demande de travail. BIT : sans travail, disponible, en recherche active. Taux = chômeurs ÷ population active × 100.'},
+    {id:'e_calc', x:376, y:186, t:'Actives / passives', f:'Mesures actives : se former, reprendre un emploi, soutenir l’emploi. Mesures passives : tenir financièrement (allocations) ou retrait de l’activité.'}
+  ],
+  scene:()=>`<defs><linearGradient id="ge3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14060A"/><stop offset=".55" stop-color="#5A1418"/><stop offset="1" stop-color="#D2552E"/></linearGradient></defs>
+    <rect width="400" height="320" fill="url(#ge3)"/>
+    <g fill="#2A0C10" opacity=".9"><ellipse cx="80" cy="30" rx="70" ry="16"/><ellipse cx="300" cy="22" rx="90" ry="18"/></g><path d="M330 30 l-10 22 h10 l-8 22" stroke="#FFE08A" stroke-width="2.4" fill="none" class="blink"/>
+    ${skyline(73,228,40,120,'#2E0E14',18,34)}
+    ${prop('e_insee',`<rect x="128" y="104" width="4" height="40" fill="#111"/><rect x="82" y="44" width="100" height="62" rx="4" fill="#0A0406" stroke="#E0533D" stroke-width="2.2"/><text x="96" y="58" font-size="8" ${EF} fill="#fff">INSEE · PRIX</text><path d="M92 96 l14 -6 l12 4 l14 -14 l12 2 l20 -22" fill="none" stroke="#FF5A4A" stroke-width="2.6"/><path d="M168 58 l-10 1 l6 8z" fill="#FF5A4A"/><text x="170" y="100" text-anchor="end" font-size="11" ${EF} fill="#FF5A4A">+%</text>`)}
+    <rect x="0" y="228" width="400" height="12" fill="#3A1A18"/><rect x="0" y="240" width="400" height="80" fill="#160A0A"/>
+    ${prop('e_etal',`<path d="M22 172 h82 l-6 -12 h-70z" fill="#F4EEE0" stroke="#000"/><g fill="#E0533D"><path d="M28 160 h12 l-2 12 h-12z"/><path d="M52 160 h12 l-2 12 h-12z"/><path d="M76 160 h12 l-2 12 h-12z"/></g><rect x="26" y="172" width="74" height="56" fill="#5A2A18" stroke="#000"/><g fill="#F2C230"><circle cx="40" cy="186" r="5"/><circle cx="52" cy="186" r="5"/></g><g fill="#3FB16A"><circle cx="72" cy="186" r="5"/><circle cx="84" cy="186" r="5"/></g><rect x="40" y="196" width="46" height="16" fill="#fff" stroke="#000" transform="rotate(-6 63 204)"/><text x="63" y="208" text-anchor="middle" font-size="8" ${EF} fill="#E5122E" transform="rotate(-6 63 204)">1,20 → 1,80 €</text>`)}
+    ${prop('e_caddie',`<path d="M140 188 h8 l6 26 h30 l6 -18 h-38" fill="none" stroke="#DDD" stroke-width="2.4" stroke-linejoin="round"/><g fill="#F2C230" stroke="#000" stroke-width=".6"><rect x="158" y="190" width="10" height="10"/><rect x="170" y="186" width="8" height="14"/></g><circle cx="160" cy="222" r="4" fill="#222" stroke="#DDD" stroke-width="1.5"/><circle cx="180" cy="222" r="4" fill="#222" stroke="#DDD" stroke-width="1.5"/>`)}
+    ${prop('e_agence',`<rect x="252" y="116" width="88" height="112" fill="#2A3240" stroke="#000" stroke-width="1.5"/>${windows(74,252,140,88,60,.35,'#FFE08A','#1A2030')}<rect x="262" y="124" width="68" height="14" fill="#E0533D" stroke="#000"/><text x="296" y="134.5" text-anchor="middle" font-size="8" ${EF} fill="#fff">AGENCE EMPLOI</text><rect x="284" y="204" width="24" height="24" fill="#12161E"/><g fill="#0A0406">${[214,226,238,322,334].map((x,i)=>`<circle cx="${x}" cy="${206-i%2*2}" r="4"/><rect x="${x-4}" y="${211-i%2*2}" width="8" height="17" rx="3"/>`).join('')}</g>`)}
+    ${prop('e_calc',`<rect x="360" y="166" width="32" height="46" rx="4" fill="#1A1A22" stroke="#000" stroke-width="1.5"/><rect x="364" y="170" width="24" height="10" fill="#B8E8A0"/><text x="386" y="178.5" text-anchor="end" font-size="7" ${EF} fill="#000">8 %</text><g fill="#555">${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${365+c*8}" y="${184+r*8}" width="6" height="6" rx="1"/>`).join('')).join('')}</g>`)}
+    ${WJ(214,88,'ドーン',18,8)}`
+},
+{
+  name:'Le QG du Pouvoir', ico:'🏛️', c:'#2FBF7A', nodes:[34,66], spawn:8,
+  intro:'Le QG du Pouvoir. Ici on tourne les boutons : budget, taux, réformes. Touche pas à tout. Si, en fait, touche.',
+  props:[
+    {id:'e_parlement', x:84, y:122, t:'La politique budgétaire', f:'Réguler l’activité avec le budget de l’État, voté chaque année par le Parlement : la loi de finances. Relance (soutenir l’activité) ou rigueur (déficits, dette, inflation).'},
+    {id:'e_bce', x:322, y:86, t:'La politique monétaire', f:'La banque centrale agit sur la quantité de monnaie et les conditions de financement. Zone euro : la BCE. Objectif : stabilité des prix, inflation autour de 2 %.'},
+    {id:'e_taux', x:200, y:176, t:'Les taux', f:'Relance : baisser les taux → plus de crédits → croissance. Rigueur : augmenter les taux → moins de crédits → moins d’inflation.'},
+    {id:'e_grue', x:248, y:96, t:'Conjoncturel / structurel', f:'Conjoncturel : court terme, réguler l’activité (budget, monnaie). Structurel : long terme, changer les structures de l’économie et le fonctionnement des marchés.'}
+  ],
+  scene:()=>`<defs><linearGradient id="ge4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061A1A"/><stop offset=".55" stop-color="#0F4A44"/><stop offset="1" stop-color="#E7C98A"/></linearGradient></defs>
+    <rect width="400" height="320" fill="url(#ge4)"/>${stars(83,12,70)}
+    ${skyline(84,228,30,90,'#0B2E2A',18,34)}
+    ${prop('e_grue',`<g stroke="#F2C230" stroke-width="2.4" fill="none"><path d="M244 228 V82 M226 86 H300 M244 100 L262 86 M244 118 L262 104"/></g><path d="M290 86 v36" stroke="#888" stroke-width="1.2"/><rect x="282" y="122" width="16" height="10" fill="#2FBF7A" stroke="#000"/><rect x="230" y="210" width="50" height="18" fill="#3A4A44" stroke="#000"/>`)}
+    ${prop('e_bce',`<rect x="296" y="40" width="54" height="188" fill="#1C3A4A" stroke="#000" stroke-width="1.5"/>${windows(85,296,48,54,176,.5,'#BFE8FF','#123040')}<path d="M296 40 L350 28 V40z" fill="#123040" stroke="#000"/><text x="323" y="38" text-anchor="middle" font-size="7" ${EF} fill="#fff">BCE</text>`)}
+    <rect x="0" y="228" width="400" height="12" fill="#2A3A30"/><rect x="0" y="240" width="400" height="80" fill="#0C1612"/>
+    <g><text x="366" y="226" text-anchor="middle" font-size="40" ${EF} fill="#2A49C8" stroke="#F2C230" stroke-width="2">€</text></g>
+    ${prop('e_parlement',`<path d="M20 150 L84 116 L148 150Z" fill="#E9E2D0" stroke="#000" stroke-width="1.5"/><rect x="26" y="150" width="116" height="78" fill="#D8D0BC" stroke="#000" stroke-width="1.5"/><g fill="#B8AE96" stroke="#000" stroke-width=".8">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${32+i*14}" y="156" width="7" height="66"/>`).join('')}</g><rect x="22" y="222" width="124" height="6" fill="#B8AE96" stroke="#000"/><path d="M84 116 v-16" stroke="#111" stroke-width="2"/><rect x="85" y="100" width="6" height="10" fill="#2A49C8"/><rect x="91" y="100" width="6" height="10" fill="#fff"/><rect x="97" y="100" width="6" height="10" fill="#E5122E"/><text x="84" y="146" text-anchor="middle" font-size="7" ${EF} fill="#000">PARLEMENT</text>`)}
+    ${prop('e_taux',`<rect x="166" y="186" width="68" height="42" fill="#1A1A22" stroke="#000" stroke-width="1.5"/><circle cx="200" cy="186" r="26" fill="#0A0A10" stroke="#2FBF7A" stroke-width="2.4"/><path d="M180 186 a20 20 0 0 1 40 0" fill="none" stroke="#333" stroke-width="5"/><path d="M180 186 a20 20 0 0 1 10 -17" fill="none" stroke="#3CE584" stroke-width="5"/><path d="M210 169 a20 20 0 0 1 10 17" fill="none" stroke="#E0533D" stroke-width="5"/><path d="M200 186 L212 170" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="200" cy="186" r="3" fill="#fff"/><text x="200" y="206" text-anchor="middle" font-size="8" ${EF} fill="#fff">TAUX</text>`)}
+    ${WJ(170,60,'ゴゴゴ',16,8)}`
+},
+{
+  name:'La Salle des Marchés', ico:'💥', c:'#F2C230', nodes:[50], spawn:20, final:true,
+  intro:'La Salle des Marchés. C’est le krach, tout clignote. Et le contrôle blanc t’attend.',
+  props:[
+    {id:'e_krach', x:120, y:70, t:'Les écrans', f:'Ici, tout est relié : un choc dans un pays fait trembler les marchés du monde entier. Interdépendance, globalisation financière… tu connais.'},
+    {id:'e_trophee', x:200, y:138, t:'Le trophée', f:'Le boss : 15 questions tirées de tout le cours d’économie. Bats-le avec 3 étoiles et je te respecterai pour toujours.'}
+  ],
+  scene:()=>`<defs><linearGradient id="ge5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset=".6" stop-color="#1A1408"/><stop offset="1" stop-color="#4A3408"/></linearGradient><radialGradient id="ge5b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="320" fill="url(#ge5)"/>
+    ${prop('e_krach',`<g stroke="#000" stroke-width="1.5"><rect x="30" y="34" width="84" height="56" fill="#06080A"/><rect x="124" y="28" width="84" height="62" fill="#06080A"/></g><path d="M36 46 l14 8 l10 -4 l14 18 l12 -2 l20 20" fill="none" stroke="#FF3B4E" stroke-width="2.4"/><path d="M130 80 l16 -14 l10 6 l16 -22 l12 10 l18 -18" fill="none" stroke="#3CE584" stroke-width="2.4"/><text x="72" y="44" text-anchor="middle" font-size="7" ${EF} fill="#FF3B4E" class="blink">KRACH −12 %</text><text x="166" y="40" text-anchor="middle" font-size="7" ${EF} fill="#3CE584">+3,4 %</text>`)}
+    <g stroke="#000" stroke-width="1.5"><rect x="218" y="34" width="84" height="56" fill="#06080A"/><rect x="312" y="40" width="70" height="50" fill="#06080A"/></g><path d="M224 50 l18 16 l12 -6 l14 18 l26 4" fill="none" stroke="#FF3B4E" stroke-width="2.4"/><path d="M318 80 l12 -8 l10 4 l12 -14 l20 -6" fill="none" stroke="#F2C230" stroke-width="2.4"/>
+    <rect x="0" y="100" width="400" height="16" fill="#0A0A0A"/><g class="drift"><text x="6" y="112" font-size="9" ${EF} fill="#F2C230">CAC 40 −4,2 %  ·  EUR/USD 1,08  ·  OR +2 %  ·  BCE : TAUX INCHANGÉS  ·  CHÔMAGE 7,5 %  ·  INFLATION 2,1 %</text></g>
+    <g fill="#14110A" stroke="#000">${[30,110,290,370].map(x=>`<rect x="${x-24}" y="186" width="48" height="42"/><rect x="${x-20}" y="170" width="40" height="18" fill="#0A0A0A"/>`).join('')}</g>
+    <rect x="0" y="228" width="400" height="92" fill="#0E0A04"/>
+    <g fill="#F2C230" class="ember">${(()=>{const r=rng(97);let s='';for(let i=0;i<16;i++){s+=`<circle style="animation-delay:-${(r()*6).toFixed(1)}s" cx="${(r()*400).toFixed(0)}" cy="${(220+r()*90).toFixed(0)}" r="${(1+r()*1.6).toFixed(1)}"/>`;}return s;})()}</g>
+    ${prop('e_trophee',`<rect x="182" y="196" width="36" height="32" fill="#3A2A10" stroke="#000"/><rect x="178" y="192" width="44" height="6" fill="#4A3A18" stroke="#000"/><circle cx="200" cy="168" r="30" fill="url(#ge5b)" opacity=".5"/><path d="M188 160 h24 v8 q0 14 -12 16 q-12 -2 -12 -16z" fill="#F2C230" stroke="#000"/><path d="M188 164 h-6 q0 8 8 10 M212 164 h6 q0 8 -8 10" fill="none" stroke="#000" stroke-width="1.5"/><rect x="196" y="184" width="8" height="8" fill="#F2C230" stroke="#000"/><text x="200" y="174" text-anchor="middle" font-size="10" ${EF} fill="#000">€</text>`)}
+    ${WJ(330,138,'ドドド',18,8)}`
+}
+];
+
+/* =========================================================
+   PLUSIEURS COURS
+   · chaque cours a ses unités, ses mondes, ses leçons
+   · la progression (leçons faites, erreurs, monde, notes) est rangée par cours
+   · le monstre, l'XP, la série, la garde-robe sont communs
+   ========================================================= */
+function buildIndex(units){
+  const lessons = [], all = {};
+  units.forEach((u,ui)=>u.lessons.forEach((l,li)=>{
+    l.id = `u${ui}l${li}`; l.unit = ui; l.n = li;
+    l.ex.forEach((e,ei)=>{ e.id = `${l.id}_${ei}`; all[e.id] = e; });
+    lessons.push(l);
+  }));
+  return {lessons, all};
+}
+const COURSE_DATA = {
+  r111:{units:UNITS.slice(), worlds:WORLDS.slice(), lessons:LESSONS.slice(), all:Object.assign({}, ALL),
+        goal:'20/20 en com’', foot:'R1.11 · contenu tiré des cours 1 à 4'},
+  eco: Object.assign({units:ECO_UNITS, worlds:ECO_WORLDS,
+        goal:'20/20 en éco', foot:'R1.09 · contenu tiré des séances 1 à 4'}, buildIndex(ECO_UNITS))
+};
+const PER_COURSE = ['done','wrong','world','props','visited','notes'];
+const LINE_SWAP = {eco:[
+  ['Les 4 niveaux de Bateson. Récite. Maintenant.','Les 6 secteurs institutionnels. Récite. Maintenant.'],
+  ['Si t’as un trou au contrôle, pense à moi. Et à Shannon.','Si t’as un trou au contrôle, pense à moi. Et au PIB.']
+]};
+function swapLines(id){
+  const pairs = Object.values(LINE_SWAP).flat();
+  [HOME_LOW, HOME_MID, HOME_HIGH].forEach(arr=>arr.forEach((t,i)=>{
+    pairs.forEach(([a,b])=>{ if(id==='r111' && t===b) arr[i] = a; });
+    (LINE_SWAP[id]||[]).forEach(([a,b])=>{ if(t===a) arr[i] = b; });
+  }));
+}
+function loadCourseData(id){
+  const d = COURSE_DATA[id]; if(!d) return;
+  UNITS.splice(0, UNITS.length, ...d.units);
+  WORLDS.splice(0, WORLDS.length, ...d.worlds);
+  LESSONS.splice(0, LESSONS.length, ...d.lessons);
+  Object.keys(ALL).forEach(k=>delete ALL[k]); Object.assign(ALL, d.all);
+  swapLines(id);
+}
+function useCourse(id){
+  if(!COURSE_DATA[id]) return;
+  const cur = S.cur || 'r111';
+  if(cur !== id){
+    S.cs = S.cs || {};
+    S.cs[cur] = {}; PER_COURSE.forEach(k=>{ S.cs[cur][k] = S[k]; });
+    const st = S.cs[id] || {}, f = fresh();
+    PER_COURSE.forEach(k=>{ S[k] = st[k]!==undefined ? st[k] : f[k]; });
+    delete S.cs[id];
+    S.cur = id; save();
+  }
+  loadCourseData(id);
+}
+const CUR = () => courseById(S.cur || 'r111') || COURSES[0];
+const CURD = () => COURSE_DATA[S.cur || 'r111'] || COURSE_DATA.r111;
+
+/* le 2e cours du menu */
+COURSES.splice(1, 1, {id:'eco', code:'R1.09', name:'💵 Économie durable et numérique', sub:'Séances 1 à 4', decor:'eco', ready:true,
+  theme:{r:'#0FA958', r2:'#08703A', r3:'#2BE07A', rr:'15,169,88'}});
+COURSES[2].sub = 'Pour le prochain contrôle';
+
+/* progression affichée sur les cartes du menu */
+function courseProgress(c){
+  const d = COURSE_DATA[c.id]; if(!d) return null;
+  const st = c.id === (S.cur || 'r111') ? S : ((S.cs && S.cs[c.id]) || {done:{}});
+  const done = d.lessons.filter(l=>st.done && st.done[l.id]).length;
+  return {done, total:d.lessons.length, boss:!!(st.done && st.done.final)};
+}
+
+/* entrer dans un cours = charger ses données */
+applyTheme = (orig => function(c){ if(c && c.ready) useCourse(c.id); return orig(c); })(applyTheme);
+worldIntro = (orig => function(w){ return (WORLDS[w] && WORLDS[w].intro) || orig(w); })(worldIntro);
+
+/* tout effacer = tous les cours */
+function resetAll(b){
+  if(!b.dataset.c){ b.dataset.c = '1'; b.textContent = 'Sûr ? Fidbak va t’oublier. Clique encore.'; return; }
+  const snd = S.sound, cur = S.cur || 'r111'; S = fresh(); S.sound = snd; S.cur = cur; S.cs = {}; save(); closeModal(); renderHome();
+  toast("Tout est effacé. On repart ennemis jurés. Comme au bon vieux temps.");
+}
+
+/* décor du cours d'économie */
+decorSVG = (orig => function(kind, mode){
+  if(kind!=='eco') return orig(kind, mode);
+  const coin = (x,y,r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.32}"/><path d="M${x-r} ${y}v${r*.3}a${r} ${r*.32} 0 0 0 ${2*r} 0v${-r*.3}"/>`;
+  if(mode==='big') return `<svg class="dcr big" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="40" y="90" width="330" height="170" rx="18"/><circle cx="205" cy="175" r="52"/><path d="M80 130h40M290 220h40"/>
+        <path d="M1130 900l120-130 90 60 150-190"/><path d="M1490 640l10 70-70-10"/>
+        ${coin(1450,180,70)}${coin(1450,140,70)}${coin(1450,100,70)}
+        <path d="M60 900c40-140 170-190 260-150-20 110-120 190-260 150zM60 900l150-110"/>
+        <path d="M1260 420h90v90h-90zM1305 380v40M1305 510v40M1220 465h40M1350 465h40"/>
+      </g>
+      <g fill="currentColor" font-family="Anton,Impact,sans-serif">
+        <text x="205" y="200" font-size="72" text-anchor="middle">€</text>
+        <text x="1180" y="330" font-size="170" transform="rotate(-8 1180 330)">%</text>
+        <text x="30" y="640" font-size="150" transform="rotate(8 30 640)">€</text>
+        <text x="420" y="960" font-size="70" letter-spacing="8" transform="rotate(-4 420 960)">PIB +2 %</text>
+      </g></svg>`;
+  return `<svg class="dcr" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="170" y="40" width="200" height="104" rx="12"/><circle cx="270" cy="92" r="30"/>
+        <path d="M200 470l70-80 50 34 70-100"/><path d="M394 330l4 46-46-6"/>
+        ${coin(70,420,46)}${coin(70,390,46)}
+      </g>
+      <g fill="currentColor" font-family="Anton,Impact,sans-serif">
+        <text x="270" y="106" font-size="40" text-anchor="middle">€</text>
+        <text x="40" y="250" font-size="120" transform="rotate(-10 40 250)">%</text>
+      </g></svg>`;
+})(decorSVG);
+
+/* au chargement : on reprend le dernier cours ouvert */
+S.cur = (S.cur && COURSE_DATA[S.cur]) ? S.cur : 'r111';
+if(S.cur !== 'r111') loadCourseData(S.cur);
+
+
 bootHub();
 
 </script>

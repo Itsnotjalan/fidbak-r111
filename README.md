@@ -4,9 +4,9 @@
 
 # Fidbak
 
-**Un petit monstre qui t’aide à réviser R1.11 « Bases de la communication ».**
+**Un petit monstre qui t’aide à réviser tes contrôles de 1re année.**
 
-Pour les 1re année de **BUT Informatique à Aix-en-Provence** · cours 1 à 4 de **Madame Salou**
+Pour les 1re année de **BUT Informatique à Aix-en-Provence**
 
 [![Jouer](https://img.shields.io/badge/▶%20Jouer-en%20ligne-E5122E)](https://itsnotjalan.github.io/fidbak-r111/)
 ![Mieux sur PC](https://img.shields.io/badge/mieux%20sur-PC-black)
@@ -20,13 +20,17 @@ Pour les 1re année de **BUT Informatique à Aix-en-Provence** · cours 1 à 4 d
 
 ## C’est quoi ?
 
-Une appli de révision façon Duolingo, en noir, blanc et rouge. **Fidbak**, un kaiju moqueur, se fout de toi quand tu te trompes, devient un petit chibi kawaii quand tu enchaînes les bonnes réponses… et te met K.O. quand tu n’as plus de cœurs.
+Une appli de révision façon Duolingo, en noir et blanc, avec la couleur de chaque cours. **Fidbak**, un kaiju moqueur, se fout de toi quand tu te trompes, devient un petit chibi kawaii quand tu enchaînes les bonnes réponses… et te met K.O. quand tu n’as plus de cœurs.
 
 <div align="center">
 <img src="docs/lecon.png" width="760" alt="Une question : l’interface de dialogue avec Fidbak et les réponses en bulles">
 </div>
 
-## Ce qu’il y a dedans
+## Les cours
+
+Au lancement, un menu des révisions : tu choisis ton cours. Chaque cours a sa couleur, son décor et ses propres mondes.
+
+### 🔴 R1.11 · Bases de la communication (cours 1 à 4 de Madame Salou)
 
 | Monde | Cours |
 |---|---|
@@ -37,7 +41,21 @@ Une appli de révision façon Duolingo, en noir, blanc et rouge. **Fidbak**, un 
 | 🌉 Palo Alto | Communication orchestrale : Bateson, Birdwhistell, Hall |
 | 👹 L’Arène du Boss | Contrôle blanc qui mélange tout |
 
-- 🧱 Un menu des révisions au lancement : choisis ton cours (d’autres cours arriveront pour les prochains contrôles)
+### 💵 R1.09 · Économie durable et numérique (séances 1 à 4)
+
+| Monde | Cours |
+|---|---|
+| 🏘️ La Ville des Agents | Les acteurs économiques : les 6 secteurs, revenus, CA, valeur ajoutée |
+| 🚢 Le Port Mondial | Échanges, flux, circuit économique, mondialisation, OMC, FMI, Banque mondiale |
+| 📊 La Tour du PIB | Le PIB, ce qu’il oublie, IDH, HPI, BNB |
+| 📉 Le Marché en Crise | Inflation et chômage |
+| 🏛️ Le QG du Pouvoir | Politiques conjoncturelles et structurelles, budget, BCE |
+| 💥 La Salle des Marchés | Contrôle blanc qui mélange tout |
+
+D’autres cours arriveront pour les prochains contrôles.
+
+## Ce qu’il y a dedans
+
 - 📝 6 types d’exercices : QCM, vrai/faux, phrase à trous, réponse à écrire, remettre dans l’ordre, paires
 - 📖 Des fiches de cours détaillées que tu peux **annoter** (stylo, surligneur, gomme)
 - 🎵 Musique et sons générés par le navigateur, 🥚 6 easter eggs cachés
@@ -54,5 +72,5 @@ Ou télécharge `index.html` et ouvre-le : ça marche sans internet. Ta progress
 ---
 
 <div align="center">
-<sub>Projet perso d’entraînement, non officiel. En cas de doute, c’est le cours de Madame Salou qui fait foi.</sub>
+<sub>Projet perso d’entraînement, non officiel. En cas de doute, c’est le cours de ton prof qui fait foi.</sub>
 </div>
