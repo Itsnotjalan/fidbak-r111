@@ -9,7 +9,7 @@
 Pour les 1re année de **BUT Informatique à Aix-en-Provence**
 
 [![Jouer](https://img.shields.io/badge/▶%20Jouer-en%20ligne-E5122E)](https://itsnotjalan.github.io/fidbak-r111/)
-![Mieux sur PC](https://img.shields.io/badge/mieux%20sur-PC-black)
+![PC et téléphone](https://img.shields.io/badge/PC%20et-t%C3%A9l%C3%A9phone-black)
 ![Hors ligne](https://img.shields.io/badge/aucune%20installation-un%20seul%20fichier-white)
 
 <img src="docs/accueil.png" width="760" alt="L’accueil de Fidbak : le monde de la Cité des Signes">
@@ -66,7 +66,9 @@ D’autres cours arriveront pour les prochains contrôles.
 
 👉 **[itsnotjalan.github.io/fidbak-r111](https://itsnotjalan.github.io/fidbak-r111/)**
 
-Fidbak est fait pour être joué **sur ordinateur**.
+Fidbak marche **sur ordinateur et sur téléphone**, à la verticale comme à l’horizontale.
+
+📱 Sur iPhone : ouvre le lien dans Safari, touche **Partager** puis **Sur l’écran d’accueil**. Fidbak s’ouvre alors en plein écran, comme une vraie app, avec son icône.
 
 Ou télécharge `index.html` et ouvre-le : ça marche sans internet. Ta progression reste dans ton navigateur.
 
