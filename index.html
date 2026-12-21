@@ -1916,16 +1916,6 @@ body.ph .hc-w{flex:none!important}
 body.phone .ph-x{display:grid;place-items:center;position:absolute;top:12px;right:10px;z-index:6;width:46px;height:46px;border:0;background:var(--w);color:var(--k);font-size:22px;font-weight:900;cursor:pointer;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);box-shadow:none}
 body.phone .ph-x:active{transform:scale(.92)}
 body.phone .p-win .pw-in > .m-title,body.phone .p-win .pw-in > .p-h,body.phone .p-win .pw-in .settings > .p-h{padding-right:54px}
-/* son : bouton dans la barre + lecteur compact sur le menu */
-#phnav button[data-k="son"].off{color:var(--g3)}
-body.ph[data-screen="hub"] #audioPanel{display:flex!important;top:calc(10px + env(safe-area-inset-top));right:10px;height:44px;padding:0 4px;gap:2px}
-body.ph[data-screen="hub"] #audioPanel::before,body.ph[data-screen="hub"] #audioPanel .ap-eq,body.ph[data-screen="hub"] #audioPanel .ap-t,body.ph[data-screen="hub"] #audioPanel .ap-v{display:none!important}
-body.ph[data-screen="hub"] .ap-b{width:42px;height:38px}
-body.ph .hb-top{padding-right:110px!important}
-#phnav svg .mx{display:none}
-#phnav button.off svg .w1,#phnav button.off svg .w2{display:none}
-#phnav button.off svg .mx{display:inline}
-body.ph #phnav button{font-size:10px}
 
 /* ---- horizontal : repris de l’ancienne version paysage ---- */
 body.phl{--pad:max(16px, env(safe-area-inset-left))}
@@ -6668,14 +6658,13 @@ const PH_ICONS = {
   monde:'<path d="M3 20h18M5 20V10l4-3 4 3v10M13 20v-7l4-3 3 2v8"/>',
   cours:'<path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/>',
   garde:'<path d="M9 4l3 2 3-2 5 3-2 4-2-1v10H8V10l-2 1-2-4z"/>',
-  son:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mx" d="M16 9.5l5 5M21 9.5l-5 5"/>',
   reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/>'
 };
 function phNav(){
   let n = $('#phnav');
   if(!n){
     n = document.createElement('nav'); n.id = 'phnav'; n.setAttribute('aria-label','Navigation');
-    const items = [['menu','Menu','phGo("menu")'],['monde','Monde','phGo("monde")'],['cours','Cours','phGo("cours")'],['garde','Garde-robe','phGo("garde")'],['son','Son','phGo("son")'],['reglages','Réglages','phGo("reglages")']];
+    const items = [['menu','Menu','phGo("menu")'],['monde','Monde','phGo("monde")'],['cours','Cours','phGo("cours")'],['garde','Garde-robe','phGo("garde")'],['reglages','Réglages','phGo("reglages")']];
     n.innerHTML = items.map(([k,l,f])=>`<button type="button" data-k="${k}" onclick='${f}'><svg viewBox="0 0 24 24" aria-hidden="true">${PH_ICONS[k]}</svg><span>${l}</span></button>`).join('');
     document.body.appendChild(n);
   }
@@ -6685,7 +6674,6 @@ function phNavState(){
   const n = $('#phnav'); if(!n) return;
   const sc = document.body.dataset.screen;
   n.querySelectorAll('button').forEach(b=>b.classList.toggle('on', (b.dataset.k==='monde' && sc==='home') || (b.dataset.k==='cours' && sc==='cours')));
-  const sb = n.querySelector('[data-k="son"]'); if(sb){ sb.classList.toggle('off', !S.sound); sb.querySelector('span').textContent = S.sound ? 'Son' : 'Muet'; sb.setAttribute('aria-pressed', S.sound ? 'true' : 'false'); }
 }
 function phGo(k){
   sfx('tick');
@@ -6695,7 +6683,6 @@ function phGo(k){
   if(k==='cours') return openCours(S.world!=null && S.world<UNITS.length ? S.world : 0);
   if(k==='garde') return openWardrobe();
   if(k==='reglages') return openSettings();
-  if(k==='son'){ toggleSound(); phNavState(); return; }
 }
 
 /* ---------- monde : les leçons en liste (à la place des étoiles sur le chemin) ---------- */
@@ -6778,8 +6765,6 @@ showModal = (orig => function(html){
   if(m && !m.querySelector('.ph-x')){ const b = document.createElement('button'); b.type = 'button'; b.className = 'ph-x'; b.setAttribute('aria-label','Fermer'); b.textContent = '✕'; b.onclick = ()=>closeModal(); m.appendChild(b); }
   return r;
 })(showModal);
-/* l'icône du son suit l'état (bouton de la barre, réglages, lecteur) */
-updSnd = (orig => function(){ const r = orig.apply(this, arguments); try{ phNavState(); }catch(e){} return r; })(updSnd);
 
 
 bootHub();
