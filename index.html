@@ -4868,7 +4868,7 @@ function musStop(){ MUS.on = false; clearInterval(MUS.timer); musLevel(); updSnd
 function musToggle(){ audioUnlock(); S.music = !MUS.on; save(); S.music ? musStart() : musStop(); }
 function musDuck(on){ MUS.duck = on ? .22 : 1; musLevel(); }
 function onAudioUnlock(){ if(S.music !== false && S.sound) setTimeout(musStart, 120); }
-document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ if(MUS.on && S.bgMusic===false){ MUS._was = true; musStop(); } } else if(MUS._was){ MUS._was = false; musStart(); } });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ if(MUS.on && S.bgMusic!==true){ MUS._was = true; musStop(); } } else if(MUS._was){ MUS._was = false; musStart(); } });
 
 /* ---------- panneau son : lecture/pause, muet, volume ---------- */
 const AP_ICONS = {
@@ -6749,7 +6749,7 @@ openSettings = (orig => function(){
   const pick = document.createElement('div'); pick.className = 'trk-wrap';
   pick.innerHTML = `<small class="p-kicker">MUSIQUE</small><div class="trk-grid">${TRACKS.map(t=>`<button type="button" class="trk ${t.id===curTrack().id?'on':''}" data-id="${t.id}" onclick="setTrack('${t.id}')"><b>${esc(t.title)}</b><small>${esc(t.sub)} · ${t.bpm} BPM</small></button>`).join('')}</div>`;
   const bg = document.createElement('label'); bg.className = 'row';
-  bg.innerHTML = `<span>🌙 Musique en arrière-plan<small class="row-sub">Elle continue quand tu verrouilles l’écran ou que tu changes d’appli</small></span><input type="checkbox" ${S.bgMusic!==false?'checked':''} onchange="S.bgMusic=this.checked;save()">`;
+  bg.innerHTML = `<span>🌙 Musique en arrière-plan<small class="row-sub">Elle continue quand tu verrouilles l’écran ou que tu changes d’appli</small></span><input type="checkbox" ${S.bgMusic===true?'checked':''} onchange="S.bgMusic=this.checked;save()">`;
   anchor.after(pick); pick.after(bg);
 })(openSettings);
 

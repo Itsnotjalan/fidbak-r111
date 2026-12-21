@@ -59,7 +59,7 @@ D’autres cours arriveront pour les prochains contrôles.
 - 🎨 Une garde-robe pour Fidbak, avec de nouveaux objets à débloquer dans chaque cours
 - 📝 6 types d’exercices : QCM, vrai/faux, phrase à trous, réponse à écrire, remettre dans l’ordre, paires
 - 📖 Des fiches de cours détaillées que tu peux **annoter** (stylo, surligneur, gomme)
-- 🎵 4 musiques générées par le navigateur (jazz, lo-fi, funk, synthwave), au choix dans les réglages, qui peuvent continuer en arrière-plan, 🥚 6 easter eggs cachés
+- 🎵 4 musiques générées par le navigateur (jazz, lo-fi, funk, synthwave), au choix dans les réglages, avec une option pour les garder en arrière-plan, 🥚 6 easter eggs cachés
 - ⌨️ Jouable entièrement au clavier : flèches / ZQSD, Entrée, Échap
 
 ## Jouer
