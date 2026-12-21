@@ -6773,7 +6773,9 @@ function mediaMeta(){
   if(!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
   try{
     const c = CUR(), art = s => ({src: new URL(`docs/artwork-${s}.png`, location.href).href, sizes:`${s}x${s}`, type:'image/png'});
-    navigator.mediaSession.metadata = new MediaMetadata({title:'Minuit, ville rouge', artist:'Fidbak', album:`${c.code} · ${c.name.replace(/^\S+\s(?=[A-ZÉ])/,'')}`, artwork:[art(128), art(256), art(512)]});
+    const web = /^https?:$/.test(location.protocol), ati = document.querySelector('link[rel="apple-touch-icon"]');
+    const artwork = web ? [art(128), art(256), art(512)] : (ati ? [{src:ati.href, sizes:'180x180', type:'image/png'}] : []);
+    navigator.mediaSession.metadata = new MediaMetadata({title:'Minuit, ville rouge', artist:'Fidbak', album:`${c.code} · ${c.name.replace(/^\S+\s(?=[A-ZÉ])/,'')}`, artwork});
   }catch(e){}
 }
 function mediaState(){ try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState = MUS.on ? 'playing' : 'paused'; }catch(e){} }
