@@ -59,7 +59,7 @@ D’autres cours arriveront pour les prochains contrôles.
 - 🎨 Une garde-robe pour Fidbak, avec de nouveaux objets à débloquer dans chaque cours
 - 📝 6 types d’exercices : QCM, vrai/faux, phrase à trous, réponse à écrire, remettre dans l’ordre, paires
 - 📖 Des fiches de cours détaillées que tu peux **annoter** (stylo, surligneur, gomme)
-- 🎵 Musique et sons générés par le navigateur, 🥚 6 easter eggs cachés
+- 🎵 4 musiques générées par le navigateur (jazz, lo-fi, funk, synthwave), au choix dans les réglages, qui peuvent continuer en arrière-plan, 🥚 6 easter eggs cachés
 - ⌨️ Jouable entièrement au clavier : flèches / ZQSD, Entrée, Échap
 
 ## Jouer
@@ -68,7 +68,18 @@ D’autres cours arriveront pour les prochains contrôles.
 
 Fidbak marche **sur ordinateur et sur téléphone**, à la verticale comme à l’horizontale.
 
-📱 Sur iPhone : ouvre le lien dans Safari, touche **Partager** puis **Sur l’écran d’accueil**. Fidbak s’ouvre alors en plein écran, comme une vraie app, avec son icône.
+### 📱 Installer Fidbak sur l’écran d’accueil de l’iPhone
+
+Fidbak s’ouvre alors en plein écran, comme une vraie app, avec son icône.
+
+1. Ouvre le lien dans **Safari** et touche les **3 petites lignes** dans la barre d’adresse
+2. Touche **Partager**
+3. Touche **En voir plus**
+4. Touche **Sur l’écran d’accueil**, puis **Ajouter**
+
+<div align="center">
+<img src="docs/tuto-iphone.png" width="900" alt="Les 4 étapes pour ajouter Fidbak à l’écran d’accueil de l’iPhone">
+</div>
 
 Ou télécharge `index.html` et ouvre-le : ça marche sans internet. Ta progression reste dans ton navigateur.
 

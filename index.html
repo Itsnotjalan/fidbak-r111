@@ -1652,6 +1652,18 @@ body[data-screen="home"] #decor,body[data-screen="cours"] #decor{display:block}
   .hb-s3{opacity:1}.hb-s4{opacity:.06}
 }
 .eco-bob{animation:bob 3.2s ease-in-out infinite}
+/* réglages : choix de la musique */
+.trk-wrap{margin:14px 0 4px}
+.trk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.trk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:56px;border:0;background:var(--c2);color:var(--w);text-align:left;padding:10px 14px;font-family:var(--fb);cursor:pointer;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:background .3s,color .3s,transform .3s var(--ez)}
+.trk b{font-family:var(--fd);font-weight:400;font-size:17px;letter-spacing:.03em;text-transform:uppercase;line-height:1.05}
+.trk small{font-size:11.5px;font-weight:700;color:var(--g2)}
+.trk.on{background:var(--r);color:#fff}
+.trk.on small{color:rgba(255,255,255,.85)}
+.trk.kb{background:var(--w);color:var(--k);transform:skewX(-4deg)}
+.trk.kb small{color:#555}
+.row-sub{display:block;font-size:12px;font-weight:600;color:var(--g2);margin-top:2px}
+
 /* =========================================================
    TÉLÉPHONE (vertical : body.ph · horizontal : body.phl)
    ========================================================= */
@@ -4856,7 +4868,7 @@ function musStop(){ MUS.on = false; clearInterval(MUS.timer); musLevel(); updSnd
 function musToggle(){ audioUnlock(); S.music = !MUS.on; save(); S.music ? musStart() : musStop(); }
 function musDuck(on){ MUS.duck = on ? .22 : 1; musLevel(); }
 function onAudioUnlock(){ if(S.music !== false && S.sound) setTimeout(musStart, 120); }
-document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ if(MUS.on){ MUS._was = true; musStop(); } } else if(MUS._was){ MUS._was = false; musStart(); } });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ if(MUS.on && S.bgMusic===false){ MUS._was = true; musStop(); } } else if(MUS._was){ MUS._was = false; musStart(); } });
 
 /* ---------- panneau son : lecture/pause, muet, volume ---------- */
 const AP_ICONS = {
@@ -6632,6 +6644,117 @@ function courseItemSay(it){
 }
 
 /* =========================================================
+   MUSIQUES : plusieurs morceaux générés, au choix dans les réglages
+   + réglage « continuer la musique en arrière-plan »
+   ========================================================= */
+/* petit synthé « pluck » pour les arpèges */
+function pluckN(t, m, v, dur){
+  const c = ac(), f = midiF(m);
+  const o = c.createOscillator(), o2 = c.createOscillator(), fl = c.createBiquadFilter(), g = c.createGain();
+  o.type = 'square'; o2.type = 'sawtooth'; o.frequency.value = f; o2.frequency.value = f; o2.detune.value = 7;
+  fl.type = 'lowpass'; fl.Q.value = 6; fl.frequency.setValueAtTime(3800*v + 600, t); fl.frequency.exponentialRampToValueAtTime(420, t + .22);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05*v, t + .005); g.gain.setTargetAtTime(0, t + .02, Math.max(.06, dur*.35));
+  o.connect(fl); o2.connect(fl); fl.connect(g); g.connect(MUS.rh);
+  const end = t + dur + .8; o.start(t); o2.start(t); o.stop(end); o2.stop(end);
+}
+const TRACKS = [
+  {id:'minuit', title:'Minuit, ville rouge', sub:'Jazz de nuit', bpm:92, swing:.26, lp:3400, drums:'jazz',
+   ch:MUS_CH.slice(), comp:MUS_COMP.slice(), bass:MUS_BASS.slice(), motif:MUS_MOTIF},
+  {id:'pluie', title:'Pluie sur Aix', sub:'Lo-fi pour réviser', bpm:78, swing:.34, lp:2100, drums:'lofi',
+   ch:[[38,[53,57,60,64]],[31,[53,57,59,64]],[36,[52,55,59,62]],[33,[55,61,65,67]],[29,[57,60,64,67]],[28,[55,59,62,64]],[38,[53,57,60,64]],[31,[53,55,60,62]]],
+   comp:[[[0,8,.7],[10,4,.5]],[[0,6,.65],[8,6,.55]],[[2,4,.6],[8,8,.6]],[[0,12,.7]]],
+   bass:[[0,4,.9,0],[6,2,.6,0],[8,3,.8,7],[14,2,.6,'app']],
+   motif:{1:[[0,76,.4],[4,74,.35],[8,72,.35]], 5:[[2,79,.38],[6,76,.35],[12,74,.3]], 7:[[4,72,.35],[8,71,.3]]}},
+  {id:'rush', title:'Rush avant le contrôle', sub:'Funk qui presse', bpm:118, swing:.08, lp:4300, drums:'funk',
+   ch:[[28,[55,59,62,66]],[33,[55,61,64,66]],[38,[54,57,61,64]],[35,[57,62,64,66]],[36,[55,59,64,66]],[35,[57,62,63,67]],[28,[55,59,62,66]],[30,[58,61,64,67]]],
+   comp:[[[2,1,.8],[6,1,.7],[10,1,.8],[13,2,.7]],[[0,1,.8],[3,1,.6],[6,2,.75],[11,1,.7],[14,1,.6]],[[2,2,.75],[7,1,.6],[10,2,.75],[14,1,.65]],[[0,1,.85],[4,1,.6],[6,1,.7],[9,1,.6],[12,3,.75]]],
+   bass:[[0,2,1,0],[3,1,.6,12],[4,1,.7,0],[7,1,.6,10],[8,2,.9,7],[11,1,.6,0],[12,1,.7,12],[14,2,.8,'app']],
+   motif:{3:[[0,83,.45],[2,81,.4],[4,79,.4],[8,78,.4],[12,76,.38]], 7:[[0,79,.45],[3,81,.4],[6,83,.42],[10,86,.4]]}},
+  {id:'marches', title:'Salle des marchés', sub:'Synthwave', bpm:100, swing:0, lp:3000, drums:'synth', arp:true,
+   ch:[[33,[57,60,64,71]],[29,[57,60,64,65]],[36,[55,60,64,67]],[31,[55,59,62,67]],[33,[57,60,64,71]],[29,[57,60,64,65]],[38,[53,57,60,65]],[28,[57,59,62,64]]],
+   comp:[[[0,16,.5]],[[0,16,.5]],[[0,16,.5]],[[0,8,.5],[8,8,.45]]],
+   bass:[[0,1,.9,0],[2,1,.6,0],[4,1,.8,0],[6,1,.6,0],[8,1,.9,0],[10,1,.6,0],[12,1,.8,0],[14,1,.7,'app']],
+   motif:{3:[[8,76,.4],[12,79,.4]], 7:[[0,81,.42],[4,79,.4],[8,76,.4],[12,74,.38]]}}
+];
+const curTrack = () => TRACKS.find(t=>t.id===S.track) || TRACKS[0];
+function drumsBy(style, s, bar, t){
+  if(style==='lofi'){
+    if(s===0 || s===10 || (s===7 && bar%2)) hitN(t, 'k', s===0 ? .95 : .7);
+    if(s===4 || s===12) hitN(t, 's', .8);
+    if(s%2===0) hitN(t, 'h', s%4===0 ? .55 : .8); else if(Math.random()<.2) hitN(t, 'h', .25);
+    return;
+  }
+  if(style==='funk'){
+    if(s===0 || s===6 || s===10 || (s===15 && bar%2)) hitN(t, 'k', s===0 ? 1 : .75);
+    if(s===4 || s===12) hitN(t, 's', 1); else if(s===9 && Math.random()<.5) hitN(t, 's', .3);
+    hitN(t, 'h', s%4===2 ? 1 : s%2===0 ? .7 : .45);
+    if(s===14) hitN(t, 'o', .7);
+    return;
+  }
+  if(style==='synth'){
+    if(s%4===0) hitN(t, 'k', 1);
+    if(s===4 || s===12) hitN(t, 's', .95);
+    if(s%4===2) hitN(t, 'o', .55); else if(s%2===1) hitN(t, 'h', .35);
+    return;
+  }
+  // jazz (le morceau d'origine)
+  if(s===0 || s===7 || (s===10 && bar%2)) hitN(t, 'k', s===0 ? 1 : .6);
+  if(s===4 || s===12) hitN(t, 's', s===12 ? .9 : .75);
+  if(s%2===0) hitN(t, 'h', s%4===2 ? 1 : .6); else if(Math.random()<.35) hitN(t, 'h', .3);
+  if(s===14 && (bar===3 || bar===7)) hitN(t, 'o', .8);
+}
+musStep = function(step, t){
+  const T = curTrack(), sd = 60/MUS.bpm/4, bar = Math.floor(step/16) % 8, s = step % 16;
+  const [root, voic] = T.ch[bar], nextRoot = T.ch[(bar+1)%8][0];
+  if(s===0) padN(t, [root+24, root+31, voic[voic.length-1]], sd*16);
+  const comp = T.comp[(bar + (bar>3?1:0)) % 4];
+  for(const [cs,cd,cv] of comp){ if(cs===s){ voic.forEach((m,i)=>rhodes(t + i*.011 + Math.random()*.004, m, cv*(.88+Math.random()*.2), cd*sd)); } }
+  for(const [bs,bd,bv,iv] of T.bass){ if(bs===s){ const m = iv==='app' ? nextRoot + 12 + (nextRoot>root ? -1 : 1) : root + 12 + iv; bassN(t, m, bv, bd*sd*.92); } }
+  if(T.arp && s%2===0){ const n = voic[(s/2) % voic.length] + 12; pluckN(t, n, s%8===0 ? .9 : .6, sd*1.6); }
+  const mo = T.motif[bar]; if(mo) for(const [ms,mm,mv] of mo){ if(ms===s) rhodes(t, mm, mv, sd*3); }
+  drumsBy(T.drums, s, bar, t);
+};
+/* le léger décalage « swing » dépend du morceau */
+musTick = function(){
+  if(!MUS.on) return;
+  const c = ac(), sd = 60/MUS.bpm/4, sw = curTrack().swing;
+  const ahead = document.hidden ? 3 : .22;   // en arrière-plan, les minuteries ralentissent : on prévoit plus loin
+  while(MUS.nextT < c.currentTime + ahead){
+    musStep(MUS.step, MUS.nextT + (MUS.step % 2 ? sd*sw : 0));
+    MUS.nextT += sd; MUS.step = (MUS.step + 1) % 128;
+  }
+};
+function applyTrack(){
+  const T = curTrack(); MUS.bpm = T.bpm;
+  if(MUS.rh) try{ MUS.rh.frequency.setTargetAtTime(T.lp, ac().currentTime, .2); }catch(e){}
+  const t = document.querySelector('#audioPanel .ap-t'); if(t) t.innerHTML = `<small>${esc(T.sub)} · ${T.bpm} BPM</small><b>${esc(T.title)}</b>`;
+  if(typeof mediaMeta === 'function' && MUS.on) mediaMeta();
+}
+function setTrack(id){
+  if(!TRACKS.some(t=>t.id===id)) return;
+  S.track = id; save(); MUS.step = 0; applyTrack();
+  document.querySelectorAll('.trk').forEach(b=>b.classList.toggle('on', b.dataset.id===id));
+  sfx('tick');
+  if(!MUS.on && S.sound){ audioUnlock(); if(S.music===false){ S.music = true; save(); } musStart(); }
+}
+apHTML = (orig => function(){ const T = curTrack(); return orig().replace('<small>BGM · 92 BPM</small><b>Minuit, ville rouge</b>', `<small>${esc(T.sub)} · ${T.bpm} BPM</small><b>${esc(T.title)}</b>`); })(apHTML);
+musStart = (orig => function(){ const T = curTrack(); MUS.bpm = T.bpm; const r = orig.apply(this, arguments); applyTrack(); return r; })(musStart);
+
+/* réglages : choix du morceau + arrière-plan */
+openSettings = (orig => function(){
+  orig();
+  const s = document.querySelector('#modal .settings'); if(!s) return;
+  const rows = s.querySelectorAll('.row');
+  const anchor = rows[1] || rows[0];
+  const pick = document.createElement('div'); pick.className = 'trk-wrap';
+  pick.innerHTML = `<small class="p-kicker">MUSIQUE</small><div class="trk-grid">${TRACKS.map(t=>`<button type="button" class="trk ${t.id===curTrack().id?'on':''}" data-id="${t.id}" onclick="setTrack('${t.id}')"><b>${esc(t.title)}</b><small>${esc(t.sub)} · ${t.bpm} BPM</small></button>`).join('')}</div>`;
+  const bg = document.createElement('label'); bg.className = 'row';
+  bg.innerHTML = `<span>🌙 Musique en arrière-plan<small class="row-sub">Elle continue quand tu verrouilles l’écran ou que tu changes d’appli</small></span><input type="checkbox" ${S.bgMusic!==false?'checked':''} onchange="S.bgMusic=this.checked;save()">`;
+  anchor.after(pick); pick.after(bg);
+})(openSettings);
+
+
+/* =========================================================
    TÉLÉPHONE
    · body.ph  : téléphone à la verticale
    · body.phl : téléphone à l'horizontale
@@ -6775,7 +6898,7 @@ function mediaMeta(){
     const c = CUR(), art = s => ({src: new URL(`docs/artwork-${s}.png`, location.href).href, sizes:`${s}x${s}`, type:'image/png'});
     const web = /^https?:$/.test(location.protocol), ati = document.querySelector('link[rel="apple-touch-icon"]');
     const artwork = web ? [art(128), art(256), art(512)] : (ati ? [{src:ati.href, sizes:'180x180', type:'image/png'}] : []);
-    navigator.mediaSession.metadata = new MediaMetadata({title:'Minuit, ville rouge', artist:'Fidbak', album:`${c.code} · ${c.name.replace(/^\S+\s(?=[A-ZÉ])/,'')}`, artwork});
+    navigator.mediaSession.metadata = new MediaMetadata({title:(typeof curTrack==='function' ? curTrack().title : 'Minuit, ville rouge'), artist:'Fidbak', album:`${c.code} · ${c.name.replace(/^\S+\s(?=[A-ZÉ])/,'')}`, artwork});
   }catch(e){}
 }
 function mediaState(){ try{ if('mediaSession' in navigator) navigator.mediaSession.playbackState = MUS.on ? 'playing' : 'paused'; }catch(e){} }
