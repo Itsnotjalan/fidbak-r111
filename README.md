@@ -41,7 +41,7 @@ Au lancement, un menu des révisions : tu choisis ton cours. Chaque cours a sa c
 | 🌉 Palo Alto | Communication orchestrale : Bateson, Birdwhistell, Hall |
 | 👹 L’Arène du Boss | Contrôle blanc qui mélange tout |
 
-### 💵 R1.09 · Économie durable et numérique (séances 1 à 4)
+### 💵 R1.09 · Économie durable et numérique (séances 1 à 4 de Madame Makssoud)
 
 | Monde | Cours |
 |---|---|
@@ -56,6 +56,7 @@ D’autres cours arriveront pour les prochains contrôles.
 
 ## Ce qu’il y a dedans
 
+- 🎨 Une garde-robe pour Fidbak, avec de nouveaux objets à débloquer dans chaque cours
 - 📝 6 types d’exercices : QCM, vrai/faux, phrase à trous, réponse à écrire, remettre dans l’ordre, paires
 - 📖 Des fiches de cours détaillées que tu peux **annoter** (stylo, surligneur, gomme)
 - 🎵 Musique et sons générés par le navigateur, 🥚 6 easter eggs cachés
@@ -70,6 +71,14 @@ Fidbak est fait pour être joué **sur ordinateur**.
 Ou télécharge `index.html` et ouvre-le : ça marche sans internet. Ta progression reste dans ton navigateur.
 
 ---
+
+## Crédits
+
+Le contenu des cours appartient à leurs enseignantes :
+- **R1.11 · Bases de la communication** : cours de **Madame Salou**
+- **R1.09 · Économie durable et numérique** : cours de **Madame Makssoud**
+
+Fidbak ne fait que les reprendre pour réviser.
 
 <div align="center">
 <sub>Projet perso d’entraînement, non officiel. En cas de doute, c’est le cours de ton prof qui fait foi.</sub>
