@@ -1659,8 +1659,8 @@ body[data-screen="home"] #decor,body[data-screen="cours"] #decor{display:block}
 body.phone{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 body.phone button,body.phone .cw,body.phone .item,body.phone .c-item{touch-action:manipulation}
 body.phone input[type=text],body.phone input:not([type]),body.phone textarea{font-size:16px!important}
-body.phone .pmark,body.phone .wnode,body.phone .wpath,body.phone .hb-help,body.phone .tip,body.phone .p-foot .hint-foot i{display:none!important}
-body.phone .prop,body.phone .egg{pointer-events:none}
+body.phone .wnode,body.phone .wpath,body.phone .hb-help,body.phone .tip,body.phone .p-foot .hint-foot i{display:none!important}
+body.phone .pmark{width:24px!important;height:24px!important;font-size:13px!important}
 body.phone .ph-vol{display:flex}
 body.phone .ph-vol input{width:52%;accent-color:var(--r)}
 
@@ -1729,8 +1729,7 @@ body.ph .p-wbtns .p-btn{display:none!important}
 body.ph .p-arrow{width:44px!important;height:44px!important;font-size:15px!important}
 body.ph .p-frame{padding:4px!important;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))!important}
 body.ph .scene{aspect-ratio:400/320;height:auto!important;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))!important}
-body.ph .wbuddy .bw{transform:scale(.62);transform-origin:50% 100%}
-body.ph .wbuddy{bottom:6%!important}
+body.ph .wbuddy{top:97%!important;bottom:auto!important;width:24%!important}
 body.ph .p-world .p-say{margin-top:14px!important;padding:12px 14px 12px 64px!important;font-size:14px!important;line-height:1.45!important}
 body.ph .p-say .who{width:40px!important;left:14px!important;top:10px!important}
 body.ph .p-say .say-name{font-size:12px!important}
@@ -1834,7 +1833,7 @@ body.ph .p-end .p-actions .btn{width:100%;min-height:52px}
 
 /* ---------- fenêtres : panneaux qui montent du bas ---------- */
 body.ph .modal{align-items:flex-end!important}
-body.ph .msheet,body.ph .msheet.p-win{max-width:100%!important;width:100%!important;max-height:88dvh!important;overflow:auto!important;padding:4px 4px 0!important;clip-path:polygon(0 12px,100% 0,100% 100%,0 100%)!important}
+body.ph .msheet,body.ph .msheet.p-win{max-width:100%!important;width:100%!important;max-height:88dvh!important;overflow:visible!important;padding:4px 4px 0!important;clip-path:polygon(0 12px,100% 0,100% 100%,0 100%)!important}
 body.ph .msheet .p-win-in,body.ph .msheet > div:first-child{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 body.ph .p-mission{grid-template-columns:84px minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
 body.ph .p-actions{flex-wrap:wrap;gap:10px!important}
@@ -1905,13 +1904,28 @@ body.phone #decor,body.phone #decor svg{overflow:hidden!important}
 html.phone{overflow-x:hidden}
 body.phone{touch-action:manipulation}
 body.phone button,body.phone .bub,body.phone .ph-les,body.phone .hc-card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-body.phone .ph-hide{display:none}
 /* tablette à la verticale : même mise en page, centrée */
 body.ph .hb-main,body.ph .p-home{max-width:640px!important;margin-left:auto!important;margin-right:auto!important}
 body.ph .p-lesson{max-width:680px;margin:0 auto}
 body.ph .c-wrap{max-width:720px!important;margin:0 auto}
 body.ph .hc-w,body.phl .hc-w{height:auto!important;min-height:0!important;aspect-ratio:auto!important}
 body.ph .hc-w{flex:none!important}
+
+/* fermer une fenêtre : une vraie croix */
+.ph-x{display:none}
+body.phone .ph-x{display:grid;place-items:center;position:absolute;top:12px;right:10px;z-index:6;width:46px;height:46px;border:0;background:var(--w);color:var(--k);font-size:22px;font-weight:900;cursor:pointer;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);box-shadow:none}
+body.phone .ph-x:active{transform:scale(.92)}
+body.phone .p-win .pw-in > .m-title,body.phone .p-win .pw-in > .p-h,body.phone .p-win .pw-in .settings > .p-h{padding-right:54px}
+/* son : bouton dans la barre + lecteur compact sur le menu */
+#phnav button[data-k="son"].off{color:var(--g3)}
+body.ph[data-screen="hub"] #audioPanel{display:flex!important;top:calc(10px + env(safe-area-inset-top));right:10px;height:44px;padding:0 4px;gap:2px}
+body.ph[data-screen="hub"] #audioPanel::before,body.ph[data-screen="hub"] #audioPanel .ap-eq,body.ph[data-screen="hub"] #audioPanel .ap-t,body.ph[data-screen="hub"] #audioPanel .ap-v{display:none!important}
+body.ph[data-screen="hub"] .ap-b{width:42px;height:38px}
+body.ph .hb-top{padding-right:110px!important}
+#phnav svg .mx{display:none}
+#phnav button.off svg .w1,#phnav button.off svg .w2{display:none}
+#phnav button.off svg .mx{display:inline}
+body.ph #phnav button{font-size:10px}
 
 /* ---- horizontal : repris de l’ancienne version paysage ---- */
 body.phl{--pad:max(16px, env(safe-area-inset-left))}
@@ -2179,7 +2193,7 @@ body.phl .ph-lessons{grid-column:2;grid-row:2;margin:0!important;align-content:s
 body.phl .p-world .wsay{grid-column:1/-1}
 body.phl .wstrip{grid-column:1/-1;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
 body.phl .wdot{min-height:44px;min-width:56px;flex:none}
-body.phl .wbuddy .bw{transform:scale(.6);transform-origin:50% 100%}
+body.phl .wbuddy{top:97%!important;bottom:auto!important;width:22%!important}
 body.phl .p-side{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;margin-top:16px}
 body.phl .p-side > .p-card.fid{grid-row:span 2}
 body.phl .p-mi{min-height:44px}
@@ -4160,8 +4174,8 @@ function finish(){
   const xpGained = S.xp - L.xp0;
   const li = lvlInfo();
   const lines = {
-    3:["SANS-FAUTE. Je… je t’aime bien en fait ♡","Zéro faute… laisse-moi tranquille, je suis ému (；▽；) ♡","Perfection. Shannon, Wiener et moi on t’applaudit ✨"],
-    2:["Correct. Pas parfait. Je reste un monstre, mais un monstre poli.","Pas mal. Quelques bruits sur la ligne, mais le message est passé."],
+    3:["SANS-FAUTE. Je… je t’aime bien en fait ♡","Zéro faute… laisse-moi tranquille, je suis ému (；▽；) ♡",CL("Perfection. Shannon, Wiener et moi on t’applaudit ✨")],
+    2:["Correct. Pas parfait. Je reste un monstre, mais un monstre poli.",CL("Pas mal. Quelques bruits sur la ligne, mais le message est passé.")],
     1:["T’as fini. Par miracle. Ça compte pas vraiment comme une victoire. HAHA.","Terminé… dans la douleur. Refais-la, je t’attends avec mes crocs."]
   };
   const face = stars===3 ? mon(5,200,'happy5') : stars===2 ? mon(3,200,null,{track:true}) : mon(0,200,'mock');
@@ -4351,7 +4365,7 @@ function heartSignal(){
   sc.insertAdjacentHTML('beforeend', `<svg class="ecg" viewBox="0 0 400 320" preserveAspectRatio="none"><path d="M0 120 H120 l6 -14 l8 34 l10 -58 l9 44 l6 -6 H186 M214 120 H400" pathLength="100"/></svg><div class="ecg-heart">♥</div>`);
   sfx('heartbeat'); setTimeout(()=>sfx('chime'), 900);
   sceneSfx('ドキドキ', 50, 12, 'pink');
-  say('Signal reçu : 100 % amour, 0 % bruit. Shannon serait fier ♡', 4500); wbMood('happy5', 2000, 5);
+  say(CL('Signal reçu : 100 % amour, 0 % bruit. Shannon serait fier ♡'), 4500); wbMood('happy5', 2000, 5);
   setTimeout(()=>{ sc.querySelectorAll('.ecg,.ecg-heart').forEach(e=>e.remove()); }, 3200);
   unlockEgg('oscillo');
 }
@@ -5164,8 +5178,8 @@ function finish(){
   const xpGained = S.xp - L.xp0;
   const li = lvlInfo();
   const lines = {
-    3:["SANS-FAUTE. Je… je t’aime bien en fait ♡","Zéro faute… laisse-moi tranquille, je suis ému (；▽；) ♡","Perfection. Shannon, Wiener et moi on t’applaudit ✨"],
-    2:["Correct. Pas parfait. Je reste un monstre, mais un monstre poli.","Pas mal. Quelques bruits sur la ligne, mais le message est passé."],
+    3:["SANS-FAUTE. Je… je t’aime bien en fait ♡","Zéro faute… laisse-moi tranquille, je suis ému (；▽；) ♡",CL("Perfection. Shannon, Wiener et moi on t’applaudit ✨")],
+    2:["Correct. Pas parfait. Je reste un monstre, mais un monstre poli.",CL("Pas mal. Quelques bruits sur la ligne, mais le message est passé.")],
     1:["T’as fini. Par miracle. Ça compte pas vraiment comme une victoire. HAHA.","Terminé… dans la douleur. Refais-la, je t’attends avec mes crocs."]
   };
   const face = stars===3 ? mon(5,200,'happy5') : stars===2 ? mon(3,200,null,{track:true}) : mon(0,200,'mock');
@@ -5579,17 +5593,21 @@ function wallTexture(W, H, dpr, accent){
     const rg = x.createRadialGradient(px,py,0,px,py,r); rg.addColorStop(0, dark ? `rgba(48,45,40,${rnd(.07,.2).toFixed(2)})` : `rgba(255,255,248,${rnd(.05,.14).toFixed(2)})`); rg.addColorStop(1,'rgba(0,0,0,0)');
     x.fillStyle = rg; x.fillRect(px-r,py-r,2*r,2*r); }
   // pochoir sur le mur
-  x.save(); x.translate(W*.5, H*.47); x.rotate(-.045);
+  const tall = H > W*1.15, LL = tall ? H : W, S2 = tall ? W : H;   // en hauteur : le pochoir est écrit à la verticale
+  x.save(); x.translate(W*.5, H*.47); x.rotate(tall ? -Math.PI/2 - .03 : -.045);
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = `${Math.round(H*.3)}px Anton, Impact, sans-serif`;
+  let fs = Math.round(S2*.3); if(tall) fs = Math.round(S2*.46);
+  x.font = `${fs}px Anton, Impact, sans-serif`;
+  const tw = x.measureText('FIDBAK').width; if(tw > LL*.86){ fs = Math.floor(fs*LL*.86/tw); x.font = `${fs}px Anton, Impact, sans-serif`; }
   x.fillStyle = accent; x.globalAlpha = .9; x.fillText('FIDBAK', 0, 0);
   x.globalAlpha = .82; x.fillStyle = '#121214';
-  x.font = `${Math.round(H*.052)}px Anton, Impact, sans-serif`;
-  x.fillText('ZONE DE RÉVISION · BUT INFO 1A', 0, H*.215);
+  let ss = Math.round(tall ? fs*.17 : S2*.052); x.font = `${ss}px Anton, Impact, sans-serif`;
+  const sw = x.measureText('ZONE DE RÉVISION · BUT INFO 1A').width; if(sw > LL*.86){ ss = Math.floor(ss*LL*.86/sw); x.font = `${ss}px Anton, Impact, sans-serif`; }
+  x.fillText('ZONE DE RÉVISION · BUT INFO 1A', 0, tall ? fs*.72 : S2*.215);
   x.restore();
   // projections de bombe autour du pochoir
   x.fillStyle = accent;
-  for(let i=0;i<260;i++){ const a = rnd(0,6.283), d = rnd(H*.12,H*.32); x.globalAlpha = rnd(.25,.8); x.beginPath(); x.arc(W*.5+Math.cos(a)*d*2.1, H*.47+Math.sin(a)*d, rnd(.6,2.4), 0, 7); x.fill(); }
+  for(let i=0;i<260;i++){ const a = rnd(0,6.283), d = rnd(S2*.12,S2*.32); x.globalAlpha = rnd(.25,.8); x.beginPath(); x.arc(W*.5+Math.cos(a)*d*(tall?1:2.1), H*.47+Math.sin(a)*d*(tall?2.1:1), rnd(.6,2.4), 0, 7); x.fill(); }
   x.globalAlpha = 1;
   // grain (tuile de bruit en motif) : par-dessus le pochoir pour l'user
   const t = document.createElement('canvas'); t.width = t.height = 160; const tx = t.getContext('2d'); const id = tx.createImageData(160,160);
@@ -6392,6 +6410,89 @@ const ECO_WORLDS = [
 ];
 
 /* =========================================================
+   RÉPLIQUES DE FIDBAK PAR COURS
+   · les répliques neutres servent partout
+   · celles qui citent un cours ne sortent que dans ce cours
+   · en leçon, on ajoute celles du monde (de l'unité) en cours
+   ========================================================= */
+const LINE_ARRAYS = {KAWAII, ROAST, PAIR_MISS, LOCKED, START_LINES, HOME_LOW, HOME_MID, HOME_HIGH, LOCKED_WORLD, C_TIPS};
+const LINES0 = {}; Object.entries(LINE_ARRAYS).forEach(([n,a])=>{ LINES0[n] = a.slice(); });
+const COMBO15_0 = COMBO_SPECIAL[15];
+/* répliques propres à R1.11 (Shannon, Lazarsfeld, Bateson, les dates…) */
+const R111_ONLY = new Set([
+  'Shannon, Wiener et moi on t’applaudit ٩(◕‿◕)۶','Zéro bruit, signal parfait, cœur sur toi ♡','T’es le leader d’opinion de mon petit cœur ♡',
+  'Shannon a inventé la notion de bruit. Toi t’en es la preuve vivante. HAHA.','Le gatekeeper a vu ta réponse et il a fermé la porte à double tour. Moi je rigole derrière.',
+  'Lazarsfeld cherchait des leaders d’opinion. Toi t’es même pas suiveur.','Turing serait formel : aucune intelligence détectée.',
+  'T’as le niveau d’un libelle : beaucoup de bruit, zéro fond.','Wiener corrigeait les tirs de la DCA. Toi tu tires dans tes propres pieds.',
+  'Même le bruit dans le schéma de Shannon a honte d’être associé à toi.','Bruit détecté 📡','🔒 Le gatekeeper, c’est moi. Et je dis non.',
+  'Montre-moi que t’es pas qu’un bruit dans le canal.','Y’a un sujet avec QUE des dates. Et toi tu connais même pas la date d’aujourd’hui.',
+  'Les 4 niveaux de Bateson. Récite. Maintenant.','Si t’as un trou au contrôle, pense à moi. Et à Shannon.','Le gatekeeper, c’est moi. Monde verrouillé.',
+  'Surligne en jaune les dates. Je vérifierai.'
+]);
+const COURSE_LINES = {
+  eco:{
+    combo15:'x15… Ta croissance est à deux chiffres. Triple bisou ٩(ˊᗜˋ)و',
+    all:{
+      ROAST:[
+        'Ta valeur ajoutée sur cette question : zéro. Même pas une consommation intermédiaire.',
+        'Cette réponse, c’est du travail au noir : elle compte pour rien dans le PIB. HAHA.',
+        'Tes erreurs, c’est de l’inflation : générale ET durable.',
+        'Le FMI a vu ta réponse. Il refuse de te prêter le moindre point.',
+        'Ton cerveau est en déficit commercial : il importe que des idées fausses.',
+        'Même avec une politique de relance, ton score repart pas.',
+        'La BCE vient de monter les taux. Sur tes erreurs. HAHA.',
+        'Ton bonheur national brut vient de s’effondrer. Le mien monte. HAHA.',
+        'Pour la comptabilité nationale, t’es pas un agent économique. T’es une catastrophe naturelle.'
+      ],
+      KAWAII:['Croissance de mon amour : +100 % ♡','T’as une valeur ajoutée énorme ~ ✿','Mon bonheur national brut explose ♡','Inflation de bisous en cours ٩(◕‿◕)۶'],
+      PAIR_MISS:['Mauvais échange. Flux annulé.','Paire non déclarée : comptée pour rien dans le PIB.'],
+      LOCKED:['🔒 Politique de rigueur : leçon gelée tant que t’as pas fini l’autre.'],
+      START_LINES:['Montre-moi ta valeur ajoutée.','Si tu te plantes, je monte les taux. Sur toi.'],
+      HOME_LOW:['Y’a des formules dans ce cours. CA, VA, revenu disponible. Et toi t’en connais zéro.'],
+      HOME_MID:['Les 6 secteurs institutionnels. Récite. Maintenant.','PIB, IDH, HPI, BNB. Dans l’ordre. Allez.'],
+      HOME_HIGH:['Si t’as un trou au contrôle, pense à moi. Et au PIB.'],
+      LOCKED_WORLD:['Politique de rigueur : monde fermé tant que t’as pas fini celui-là.'],
+      C_TIPS:['Surligne les formules : CA, VA, revenu disponible, taux de chômage. Je vérifierai.','Encadre les sigles : PIB, IDH, HPI, BNB, OMC, FMI, BCE, BIT. Ils tombent tous.']
+    },
+    units:[
+      {ROAST:['Ménage, entreprise, banque… et toi, t’es dans quel secteur ? Les pertes ?','CA, bénéfice, valeur ajoutée : t’as tout mélangé. Comme ton sac.','Les ISBLSM vivent de dons. Moi je te donne zéro point.','Revenu disponible de ta réponse : négatif.'],
+       KAWAII:['T’es mon agent économique préféré ♡','Ma valeur ajoutée, c’est toi ~ ✿']},
+      {ROAST:['Ta réponse a fait le tour du monde. Elle revient avec des droits de douane.','Même l’OMC trouve aucune règle pour sauver ça.','Flux réel : ta réponse. Flux monétaire : moi qui me fous de toi.','Délocalise ton cerveau. Il sera peut-être plus efficace ailleurs.'],
+       KAWAII:['Mondialisation de mon cœur : il est à toi partout ♡','Interdépendance totale entre toi et moi ~ ✿']},
+      {ROAST:['Ta réponse rate plus de trucs que le PIB. Et pourtant il en rate beaucoup.','Le Bhoutan mesure le bonheur. Le tien vient de tomber à zéro.','Ton HPI : empreinte écologique énorme, bien-être nul.','Autoconsommation : t’as mangé ta propre erreur.'],
+       KAWAII:['Ton IDH est à 1, comme l’Islande ✿','Mon BNB est au max, merci ♡']},
+      {ROAST:['Chômeur selon le BIT : sans bonne réponse, disponible, et cherche activement. C’est toi.','Taux d’erreur = erreurs ÷ réponses × 100. Ça pique.','Inflation par la demande : tu demandes des points, y en a plus.','Ton pouvoir d’achat en points vient de baisser.'],
+       KAWAII:['Taux de chômage de mes câlins : 0 % ♡','Mes bisous, c’est une hausse générale et durable ~ ✿']},
+      {ROAST:['Politique de rigueur : je te retire tes points pour limiter le déficit.','Le Parlement a voté. Ta réponse est rejetée.','Conjoncturel ou structurel ? Ton problème, il est structurel.','La BCE baisse ses taux pour relancer ta croissance. Ça sert à rien.'],
+       KAWAII:['Politique de relance de bisous ♡','Je baisse mes taux pour toi ~ ✿']}
+    ]
+  }
+};
+/* phrases écrites en dur ailleurs dans le code */
+const CL_SWAP = {eco:{
+  'Perfection. Shannon, Wiener et moi on t’applaudit ✨':'Perfection. Le PIB de ton cerveau explose ✨',
+  'Pas mal. Quelques bruits sur la ligne, mais le message est passé.':'Pas mal. Quelques déséquilibres, mais l’économie tient.',
+  'Signal reçu : 100 % amour, 0 % bruit. Shannon serait fier ♡':'Bilan : 100 % amour, 0 % inflation. Ma croissance, c’est toi ♡'
+}};
+function CL(t){ const m = CL_SWAP[S.cur || 'r111']; return (m && m[t]) || t; }
+function setLines(course, unit){
+  course = course || 'r111';
+  const C = COURSE_LINES[course];
+  Object.entries(LINE_ARRAYS).forEach(([n,arr])=>{
+    const base = LINES0[n];
+    if(!C){ arr.splice(0, arr.length, ...base); return; }
+    const own = (C.all[n]||[]), u = unit==null ? C.units.flatMap(x=>x[n]||[]) : ((C.units[unit]||{})[n]||[]);
+    arr.splice(0, arr.length, ...base.filter(t=>!R111_ONLY.has(t)), ...own, ...u, ...(unit==null ? [] : u));
+  });
+  COMBO_SPECIAL[15] = C ? C.combo15 : COMBO15_0;
+}
+startLesson = (orig => function(id){
+  const l = LESSONS.find(x=>x.id===id);
+  setLines(S.cur, l ? l.unit : null);
+  return orig(id);
+})(startLesson);
+
+/* =========================================================
    PLUSIEURS COURS
    · chaque cours a ses unités, ses mondes, ses leçons
    · la progression (leçons faites, erreurs, monde, notes) est rangée par cours
@@ -6430,7 +6531,7 @@ function loadCourseData(id){
   WORLDS.splice(0, WORLDS.length, ...d.worlds);
   LESSONS.splice(0, LESSONS.length, ...d.lessons);
   Object.keys(ALL).forEach(k=>delete ALL[k]); Object.assign(ALL, d.all);
-  swapLines(id);
+  setLines(id, null);
 }
 function useCourse(id){
   if(!COURSE_DATA[id]) return;
@@ -6567,13 +6668,14 @@ const PH_ICONS = {
   monde:'<path d="M3 20h18M5 20V10l4-3 4 3v10M13 20v-7l4-3 3 2v8"/>',
   cours:'<path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/>',
   garde:'<path d="M9 4l3 2 3-2 5 3-2 4-2-1v10H8V10l-2 1-2-4z"/>',
+  son:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mx" d="M16 9.5l5 5M21 9.5l-5 5"/>',
   reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/>'
 };
 function phNav(){
   let n = $('#phnav');
   if(!n){
     n = document.createElement('nav'); n.id = 'phnav'; n.setAttribute('aria-label','Navigation');
-    const items = [['menu','Menu','phGo("menu")'],['monde','Monde','phGo("monde")'],['cours','Cours','phGo("cours")'],['garde','Garde-robe','phGo("garde")'],['reglages','Réglages','phGo("reglages")']];
+    const items = [['menu','Menu','phGo("menu")'],['monde','Monde','phGo("monde")'],['cours','Cours','phGo("cours")'],['garde','Garde-robe','phGo("garde")'],['son','Son','phGo("son")'],['reglages','Réglages','phGo("reglages")']];
     n.innerHTML = items.map(([k,l,f])=>`<button type="button" data-k="${k}" onclick='${f}'><svg viewBox="0 0 24 24" aria-hidden="true">${PH_ICONS[k]}</svg><span>${l}</span></button>`).join('');
     document.body.appendChild(n);
   }
@@ -6583,6 +6685,7 @@ function phNavState(){
   const n = $('#phnav'); if(!n) return;
   const sc = document.body.dataset.screen;
   n.querySelectorAll('button').forEach(b=>b.classList.toggle('on', (b.dataset.k==='monde' && sc==='home') || (b.dataset.k==='cours' && sc==='cours')));
+  const sb = n.querySelector('[data-k="son"]'); if(sb){ sb.classList.toggle('off', !S.sound); sb.querySelector('span').textContent = S.sound ? 'Son' : 'Muet'; sb.setAttribute('aria-pressed', S.sound ? 'true' : 'false'); }
 }
 function phGo(k){
   sfx('tick');
@@ -6592,6 +6695,7 @@ function phGo(k){
   if(k==='cours') return openCours(S.world!=null && S.world<UNITS.length ? S.world : 0);
   if(k==='garde') return openWardrobe();
   if(k==='reglages') return openSettings();
+  if(k==='son'){ toggleSound(); phNavState(); return; }
 }
 
 /* ---------- monde : les leçons en liste (à la place des étoiles sur le chemin) ---------- */
@@ -6666,6 +6770,16 @@ cSize = (orig => function(){ if(isPhone()){ const c = $('#ccan'); if(c){ c.width
 try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
 // iOS met le son en pause quand on quitte l'appli : on le relance au retour
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && AUD.on){ try{ const c = ac(); if(c.state!=='running') c.resume(); }catch(e){} } });
+
+/* ---------- fenêtres : une croix pour fermer ---------- */
+showModal = (orig => function(html){
+  const r = orig(html);
+  const m = document.querySelector('#modal .msheet');
+  if(m && !m.querySelector('.ph-x')){ const b = document.createElement('button'); b.type = 'button'; b.className = 'ph-x'; b.setAttribute('aria-label','Fermer'); b.textContent = '✕'; b.onclick = ()=>closeModal(); m.appendChild(b); }
+  return r;
+})(showModal);
+/* l'icône du son suit l'état (bouton de la barre, réglages, lecteur) */
+updSnd = (orig => function(){ const r = orig.apply(this, arguments); try{ phNavState(); }catch(e){} return r; })(updSnd);
 
 
 bootHub();
